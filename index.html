@@ -1,0 +1,2291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Sab Builders - Kerala's No.1 Budget Home Builder. Affordable, elegant, trusted construction solutions. Architectural Drawing, 3D Elevation, Sanction Drawing, Consulting & more. Kochi, Kerala.">
+<meta name="keywords" content="budget home builder Kerala, construction company Kochi, architectural drawing Kerala, 3D elevation design, home construction Kerala">
+<title>Sab Builders | Kerala's No.1 Budget Home Builder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --white: #ffffff;
+  --off-white: #f8f7f4;
+  --charcoal: #1c1c1e;
+  --charcoal-light: #2d2d30;
+  --steel: #4a5568;
+  --steel-light: #718096;
+  --blue: #1a3a8f;
+  --blue-bright: #2952c4;
+  --blue-light: #e8eef9;
+  --gold: #c9973a;
+  --gold-light: #e8c678;
+  --gold-pale: #f9f3e3;
+  --border: rgba(26,58,143,0.12);
+  --shadow: 0 4px 32px rgba(26,58,143,0.10);
+  --shadow-strong: 0 12px 60px rgba(26,58,143,0.18);
+  --radius: 16px;
+  --radius-sm: 8px;
+  --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--white);
+  color: var(--charcoal);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* ── SCROLL PROGRESS ── */
+#scroll-progress {
+  position: fixed; top: 0; left: 0; height: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--blue));
+  z-index: 9999; width: 0%; transition: width 0.1s linear;
+}
+
+/* ── NAVBAR ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  padding: 0 5%;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 72px;
+  transition: var(--transition);
+  background: transparent;
+}
+nav.scrolled {
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 2px 24px rgba(26,58,143,0.10);
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 12px; text-decoration: none;
+}
+.nav-logo-icon {
+  width: 44px; height: 44px;
+  background: var(--blue);
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 8px; position: relative; overflow: hidden;
+}
+.nav-logo-icon::after {
+  content: ''; position: absolute;
+  bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 28px; height: 16px;
+  border: 2px solid var(--gold); border-bottom: none;
+  border-radius: 28px 28px 0 0;
+}
+.nav-logo-text { display: flex; flex-direction: column; }
+.nav-logo-text span:first-child {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem; font-weight: 700; color: var(--charcoal);
+  letter-spacing: 0.5px; line-height: 1.1;
+}
+nav.scrolled .nav-logo-text span:first-child { color: var(--charcoal); }
+.hero-content ~ * .nav-logo-text span:first-child { color: var(--white); }
+.nav-logo-text span:last-child {
+  font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--gold); font-weight: 600;
+}
+.nav-links { display: flex; align-items: center; gap: 8px; }
+.nav-links a {
+  font-size: 0.85rem; font-weight: 500; letter-spacing: 0.3px;
+  color: rgba(255,255,255,0.9); text-decoration: none; padding: 8px 14px;
+  border-radius: 6px; transition: var(--transition); position: relative;
+}
+nav.scrolled .nav-links a { color: var(--steel); }
+.nav-links a:hover { color: var(--blue); background: var(--blue-light); }
+.nav-cta {
+  background: var(--gold) !important; color: var(--white) !important;
+  padding: 10px 20px !important; border-radius: 8px !important;
+  font-weight: 600 !important;
+}
+.nav-cta:hover { background: var(--gold-light) !important; }
+.nav-active { color: var(--blue) !important; }
+.hamburger {
+  display: none; flex-direction: column; gap: 5px; cursor: pointer;
+  padding: 4px;
+}
+.hamburger span {
+  display: block; width: 24px; height: 2px;
+  background: var(--white); border-radius: 2px; transition: var(--transition);
+}
+nav.scrolled .hamburger span { background: var(--charcoal); }
+.mobile-menu {
+  display: none; position: fixed; top: 72px; left: 0; right: 0;
+  background: white; padding: 20px; box-shadow: var(--shadow-strong);
+  flex-direction: column; gap: 4px; z-index: 999;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  font-size: 0.95rem; font-weight: 500; color: var(--charcoal);
+  text-decoration: none; padding: 12px 16px; border-radius: 8px;
+  transition: var(--transition);
+}
+.mobile-menu a:hover { background: var(--blue-light); color: var(--blue); }
+
+/* ── PAGE SYSTEM ── */
+.page { display: none; }
+.page.active { display: block; }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh; position: relative;
+  display: flex; align-items: center;
+  background: var(--charcoal);
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background: 
+    linear-gradient(135deg, rgba(26,58,143,0.85) 0%, rgba(28,28,30,0.75) 60%),
+    url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1800&q=80') center/cover no-repeat;
+}
+.hero-blueprint {
+  position: absolute; inset: 0; opacity: 0.04;
+  background-image: 
+    linear-gradient(var(--white) 1px, transparent 1px),
+    linear-gradient(90deg, var(--white) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+.hero-glow {
+  position: absolute; top: -20%; right: -10%;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(201,151,58,0.2) 0%, transparent 70%);
+  border-radius: 50%;
+}
+.hero-content {
+  position: relative; z-index: 2;
+  padding: 160px 5% 100px;
+  max-width: 800px;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(201,151,58,0.2); border: 1px solid rgba(201,151,58,0.4);
+  color: var(--gold-light); padding: 8px 16px; border-radius: 100px;
+  font-size: 0.75rem; font-weight: 600; letter-spacing: 1.5px;
+  text-transform: uppercase; margin-bottom: 28px;
+  animation: fadeUp 0.8s ease both;
+}
+.hero-badge::before {
+  content: ''; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--gold); animation: pulse 2s infinite;
+}
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.8rem, 6vw, 5.5rem);
+  font-weight: 700; color: var(--white); line-height: 1.05;
+  margin-bottom: 24px; animation: fadeUp 0.8s 0.2s ease both;
+}
+.hero h1 span { color: var(--gold-light); }
+.hero p {
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  color: rgba(255,255,255,0.75); max-width: 580px;
+  margin-bottom: 44px; font-weight: 300;
+  animation: fadeUp 0.8s 0.4s ease both;
+}
+.hero-btns {
+  display: flex; gap: 16px; flex-wrap: wrap;
+  animation: fadeUp 0.8s 0.6s ease both;
+}
+.btn-primary {
+  background: var(--gold); color: var(--white);
+  padding: 16px 32px; border-radius: 8px; font-size: 0.9rem;
+  font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase;
+  text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+  transition: var(--transition); border: none; cursor: pointer;
+}
+.btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 32px rgba(201,151,58,0.4); }
+.btn-outline {
+  background: transparent; color: var(--white);
+  padding: 15px 32px; border-radius: 8px; font-size: 0.9rem;
+  font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase;
+  text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+  transition: var(--transition); border: 2px solid rgba(255,255,255,0.4); cursor: pointer;
+}
+.btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,0.1); }
+.btn-blue {
+  background: var(--blue); color: var(--white);
+  padding: 16px 32px; border-radius: 8px; font-size: 0.9rem;
+  font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase;
+  text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+  transition: var(--transition); border: none; cursor: pointer;
+}
+.btn-blue:hover { background: var(--blue-bright); transform: translateY(-2px); box-shadow: 0 8px 32px rgba(26,58,143,0.4); }
+.hero-stats {
+  position: absolute; bottom: 48px; left: 5%; right: 5%;
+  display: flex; gap: 0; animation: fadeUp 0.8s 0.8s ease both;
+  max-width: 680px;
+}
+.hero-stat {
+  flex: 1; padding: 20px 28px;
+  border-top: 1px solid rgba(255,255,255,0.15);
+  border-right: 1px solid rgba(255,255,255,0.1);
+}
+.hero-stat:last-child { border-right: none; }
+.hero-stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.2rem; font-weight: 700; color: var(--gold-light);
+  display: block; line-height: 1;
+}
+.hero-stat-label {
+  font-size: 0.72rem; color: rgba(255,255,255,0.6);
+  text-transform: uppercase; letter-spacing: 1px; margin-top: 4px;
+  display: block;
+}
+.scroll-indicator {
+  position: absolute; bottom: 40px; right: 5%;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  animation: fadeUp 1s 1s ease both;
+}
+.scroll-indicator span {
+  font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase;
+  color: rgba(255,255,255,0.4); writing-mode: vertical-rl;
+}
+.scroll-line {
+  width: 1px; height: 48px; background: rgba(255,255,255,0.2);
+  position: relative; overflow: hidden;
+}
+.scroll-line::after {
+  content: ''; position: absolute; top: -100%;
+  width: 100%; height: 100%;
+  background: var(--gold);
+  animation: scrollDown 2s infinite;
+}
+
+/* ── SECTIONS ── */
+section { padding: 100px 5%; }
+.section-label {
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 3px;
+  text-transform: uppercase; color: var(--gold);
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 16px;
+}
+.section-label::before {
+  content: ''; width: 32px; height: 2px; background: var(--gold);
+}
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 700; color: var(--charcoal); line-height: 1.15;
+  margin-bottom: 20px;
+}
+.section-title span { color: var(--blue); }
+.section-sub {
+  font-size: 1.05rem; color: var(--steel); max-width: 600px;
+  font-weight: 300; line-height: 1.8;
+}
+.section-header { margin-bottom: 64px; }
+.section-header-center { text-align: center; }
+.section-header-center .section-label { justify-content: center; }
+.section-header-center .section-label::before { display: none; }
+.section-header-center .section-label::after {
+  content: ''; width: 32px; height: 2px; background: var(--gold);
+}
+.section-header-center .section-sub { margin: 0 auto; }
+
+/* ── WHY CHOOSE ── */
+.why-section { background: var(--off-white); }
+.why-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 28px;
+}
+.why-card {
+  background: var(--white); border-radius: var(--radius);
+  padding: 40px 32px; border: 1px solid var(--border);
+  transition: var(--transition); position: relative; overflow: hidden;
+  opacity: 0; transform: translateY(30px);
+}
+.why-card.visible { opacity: 1; transform: translateY(0); }
+.why-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--blue), var(--gold));
+  transform: scaleX(0); transform-origin: left; transition: var(--transition);
+}
+.why-card:hover::before { transform: scaleX(1); }
+.why-card:hover { box-shadow: var(--shadow-strong); transform: translateY(-6px); }
+.why-icon {
+  width: 56px; height: 56px; background: var(--blue-light);
+  border-radius: 12px; display: flex; align-items: center; justify-content: center;
+  margin-bottom: 24px; transition: var(--transition);
+}
+.why-card:hover .why-icon { background: var(--blue); }
+.why-icon svg { width: 26px; height: 26px; color: var(--blue); transition: var(--transition); }
+.why-card:hover .why-icon svg { color: var(--white); }
+.why-card h3 { font-size: 1.15rem; font-weight: 700; color: var(--charcoal); margin-bottom: 12px; }
+.why-card p { font-size: 0.9rem; color: var(--steel); line-height: 1.7; }
+
+/* ── SERVICES ── */
+.services-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+}
+.service-card {
+  border-radius: var(--radius); overflow: hidden; position: relative;
+  background: var(--white); border: 1px solid var(--border);
+  transition: var(--transition); cursor: pointer;
+  opacity: 0; transform: translateY(30px);
+}
+.service-card.visible { opacity: 1; transform: translateY(0); }
+.service-card:hover { box-shadow: var(--shadow-strong); transform: translateY(-8px); }
+.service-img {
+  height: 200px; position: relative; overflow: hidden;
+  background: var(--charcoal);
+}
+.service-img img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.6s ease;
+}
+.service-card:hover .service-img img { transform: scale(1.08); }
+.service-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(26,58,143,0.8) 0%, transparent 60%);
+  opacity: 0; transition: var(--transition);
+}
+.service-card:hover .service-overlay { opacity: 1; }
+.service-badge {
+  position: absolute; top: 16px; right: 16px;
+  background: var(--gold); color: var(--white);
+  padding: 4px 12px; border-radius: 100px;
+  font-size: 0.65rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+}
+.service-body { padding: 28px; }
+.service-icon {
+  width: 48px; height: 48px; background: var(--blue-light);
+  border-radius: 10px; display: flex; align-items: center; justify-content: center;
+  margin-bottom: 16px;
+}
+.service-icon svg { width: 22px; height: 22px; color: var(--blue); }
+.service-body h3 { font-size: 1.1rem; font-weight: 700; color: var(--charcoal); margin-bottom: 8px; }
+.service-body p { font-size: 0.85rem; color: var(--steel); line-height: 1.7; margin-bottom: 20px; }
+.service-benefits { display: flex; flex-direction: column; gap: 6px; margin-bottom: 20px; }
+.service-benefit {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 0.8rem; color: var(--steel-light);
+}
+.service-benefit::before {
+  content: '✓'; width: 18px; height: 18px;
+  background: var(--blue-light); color: var(--blue);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 0.65rem; font-weight: 700; flex-shrink: 0;
+}
+.service-link {
+  color: var(--blue); font-size: 0.85rem; font-weight: 600;
+  text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+  transition: var(--transition);
+}
+.service-link:hover { gap: 10px; color: var(--gold); }
+
+/* ── PROJECTS ── */
+.projects-section { background: var(--charcoal); }
+.projects-section .section-title { color: var(--white); }
+.projects-section .section-sub { color: rgba(255,255,255,0.6); }
+.project-filters {
+  display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 48px;
+}
+.filter-btn {
+  padding: 10px 20px; border-radius: 100px; font-size: 0.8rem; font-weight: 600;
+  letter-spacing: 0.5px; border: 1px solid rgba(255,255,255,0.2);
+  color: rgba(255,255,255,0.7); background: transparent;
+  cursor: pointer; transition: var(--transition);
+}
+.filter-btn.active, .filter-btn:hover {
+  background: var(--gold); border-color: var(--gold); color: var(--white);
+}
+.projects-masonry {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 280px; gap: 16px;
+}
+.project-item {
+  border-radius: var(--radius); overflow: hidden; position: relative;
+  cursor: pointer; transition: var(--transition);
+}
+.project-item.tall { grid-row: span 2; }
+.project-item.wide { grid-column: span 2; }
+.project-item img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.6s ease;
+}
+.project-item:hover img { transform: scale(1.05); }
+.project-item-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(26,28,30,0.9) 0%, transparent 50%);
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 28px; opacity: 0; transition: var(--transition);
+}
+.project-item:hover .project-item-overlay { opacity: 1; }
+.project-item-overlay h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem; font-weight: 700; color: var(--white); margin-bottom: 8px;
+}
+.project-item-overlay p { font-size: 0.8rem; color: rgba(255,255,255,0.7); }
+.project-item-tag {
+  position: absolute; top: 16px; left: 16px;
+  background: var(--blue); color: var(--white);
+  padding: 4px 12px; border-radius: 100px;
+  font-size: 0.65rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+}
+
+/* ── PROCESS ── */
+.process-section { background: var(--off-white); }
+.process-timeline { position: relative; }
+.process-timeline::before {
+  content: ''; position: absolute; left: 50%; top: 0; bottom: 0;
+  width: 2px; background: linear-gradient(to bottom, var(--blue), var(--gold));
+  transform: translateX(-50%);
+}
+.process-step {
+  display: grid; grid-template-columns: 1fr 80px 1fr;
+  gap: 32px; align-items: center; margin-bottom: 60px;
+  opacity: 0; transform: translateY(20px); transition: var(--transition);
+}
+.process-step.visible { opacity: 1; transform: translateY(0); }
+.process-step:nth-child(even) .process-content-left { order: 3; }
+.process-step:nth-child(even) .process-dot { order: 2; }
+.process-step:nth-child(even) .process-content-right { order: 1; text-align: right; }
+.process-dot {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: var(--white); border: 3px solid var(--blue);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem; font-weight: 700; color: var(--blue);
+  box-shadow: 0 0 0 8px var(--off-white);
+  margin: 0 auto; flex-shrink: 0; position: relative; z-index: 2;
+}
+.process-content h3 { font-size: 1.1rem; font-weight: 700; color: var(--charcoal); margin-bottom: 8px; }
+.process-content p { font-size: 0.88rem; color: var(--steel); line-height: 1.7; }
+.process-content-right { text-align: right; }
+
+/* ── ESTIMATOR ── */
+.estimator-section { background: linear-gradient(135deg, var(--charcoal) 0%, var(--charcoal-light) 100%); }
+.estimator-section .section-title { color: var(--white); }
+.estimator-section .section-sub { color: rgba(255,255,255,0.6); }
+.estimator-wrapper {
+  background: rgba(255,255,255,0.04);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius); padding: 48px;
+  max-width: 860px; margin: 0 auto;
+}
+.estimator-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-bottom: 36px; }
+.form-group { display: flex; flex-direction: column; gap: 8px; }
+.form-group label {
+  font-size: 0.8rem; font-weight: 600; color: rgba(255,255,255,0.6);
+  letter-spacing: 0.5px; text-transform: uppercase;
+}
+.form-group input, .form-group select {
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15);
+  color: var(--white); padding: 14px 18px; border-radius: 8px;
+  font-size: 0.95rem; font-family: 'Outfit', sans-serif;
+  transition: var(--transition); outline: none;
+}
+.form-group input:focus, .form-group select:focus {
+  border-color: var(--gold); background: rgba(255,255,255,0.08);
+}
+.form-group select option { background: var(--charcoal); }
+.estimate-result {
+  background: linear-gradient(135deg, var(--blue), var(--blue-bright));
+  border-radius: 12px; padding: 32px; text-align: center;
+  display: none;
+}
+.estimate-result.show { display: block; }
+.estimate-label { font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.6); }
+.estimate-value {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3rem; font-weight: 700; color: var(--white);
+  margin: 8px 0;
+}
+.estimate-note { font-size: 0.8rem; color: rgba(255,255,255,0.6); }
+
+/* ── TESTIMONIALS ── */
+.testimonials-section { background: var(--off-white); }
+.testimonials-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 24px;
+}
+.testimonial-card {
+  background: var(--white); border-radius: var(--radius);
+  padding: 36px; border: 1px solid var(--border);
+  transition: var(--transition);
+  opacity: 0; transform: translateY(30px);
+}
+.testimonial-card.visible { opacity: 1; transform: translateY(0); }
+.testimonial-card:hover { box-shadow: var(--shadow-strong); transform: translateY(-4px); }
+.testimonial-stars { display: flex; gap: 4px; margin-bottom: 20px; }
+.star { color: var(--gold); font-size: 0.9rem; }
+.testimonial-text {
+  font-size: 0.95rem; color: var(--steel); line-height: 1.8;
+  font-style: italic; margin-bottom: 24px; position: relative;
+}
+.testimonial-text::before {
+  content: '"'; font-family: 'Cormorant Garamond', serif;
+  font-size: 4rem; color: var(--blue-light); position: absolute;
+  top: -20px; left: -8px; line-height: 1;
+}
+.testimonial-author { display: flex; align-items: center; gap: 12px; }
+.author-avatar {
+  width: 48px; height: 48px; border-radius: 50%;
+  background: var(--blue-light); display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; font-weight: 700; color: var(--blue);
+  flex-shrink: 0;
+}
+.author-name { font-size: 0.9rem; font-weight: 700; color: var(--charcoal); }
+.author-location { font-size: 0.75rem; color: var(--steel-light); }
+
+/* ── STATS ── */
+.stats-section {
+  background: linear-gradient(135deg, var(--blue) 0%, #0d2a7a 100%);
+  padding: 80px 5%;
+}
+.stats-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+  max-width: 900px; margin: 0 auto;
+}
+.stat-item {
+  text-align: center; padding: 40px 20px;
+  border-right: 1px solid rgba(255,255,255,0.15);
+}
+.stat-item:last-child { border-right: none; }
+.stat-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.5rem, 4vw, 3.8rem); font-weight: 700;
+  color: var(--white); display: block; line-height: 1;
+}
+.stat-number span { color: var(--gold-light); }
+.stat-label { font-size: 0.75rem; color: rgba(255,255,255,0.65); text-transform: uppercase; letter-spacing: 1.5px; margin-top: 8px; }
+
+/* ── CTA BANNER ── */
+.cta-banner {
+  background: var(--charcoal); padding: 100px 5%;
+  text-align: center; position: relative; overflow: hidden;
+}
+.cta-banner::before {
+  content: ''; position: absolute; inset: 0;
+  background-image: 
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+.cta-banner h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 700; color: var(--white);
+  margin-bottom: 20px; position: relative;
+}
+.cta-banner p {
+  font-size: 1.05rem; color: rgba(255,255,255,0.65);
+  max-width: 560px; margin: 0 auto 44px; position: relative;
+}
+.cta-banner .hero-btns { justify-content: center; position: relative; }
+
+/* ── ABOUT PAGE ── */
+.about-hero {
+  padding: 140px 5% 80px;
+  background: linear-gradient(135deg, var(--blue) 0%, #0d2a7a 100%);
+  position: relative; overflow: hidden;
+}
+.about-hero::before {
+  content: ''; position: absolute; inset: 0; opacity: 0.05;
+  background-image: 
+    linear-gradient(var(--white) 1px, transparent 1px),
+    linear-gradient(90deg, var(--white) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+.about-hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 700; color: var(--white);
+  line-height: 1.1; margin-bottom: 20px; position: relative;
+}
+.about-hero p { font-size: 1.1rem; color: rgba(255,255,255,0.7); max-width: 600px; position: relative; }
+.about-story {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+}
+.about-story-img {
+  border-radius: var(--radius); overflow: hidden; aspect-ratio: 4/3;
+  position: relative;
+}
+.about-story-img img { width: 100%; height: 100%; object-fit: cover; }
+.about-story-img::after {
+  content: ''; position: absolute;
+  bottom: -20px; right: -20px;
+  width: 80px; height: 80px;
+  background: var(--gold); border-radius: 8px; z-index: -1;
+}
+.values-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+.value-card {
+  background: var(--off-white); padding: 32px; border-radius: var(--radius);
+  border-left: 4px solid var(--blue);
+  transition: var(--transition);
+}
+.value-card:hover { background: var(--white); box-shadow: var(--shadow); border-left-color: var(--gold); }
+.value-card h3 { font-size: 1rem; font-weight: 700; color: var(--charcoal); margin-bottom: 8px; }
+.value-card p { font-size: 0.85rem; color: var(--steel); line-height: 1.7; }
+.team-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 28px;
+}
+.team-card {
+  background: var(--white); border-radius: var(--radius);
+  overflow: hidden; border: 1px solid var(--border);
+  transition: var(--transition);
+}
+.team-card:hover { box-shadow: var(--shadow-strong); transform: translateY(-4px); }
+.team-img { height: 260px; background: var(--off-white); overflow: hidden; }
+.team-img img { width: 100%; height: 100%; object-fit: cover; }
+.team-info { padding: 24px; }
+.team-info h3 { font-size: 1rem; font-weight: 700; color: var(--charcoal); margin-bottom: 4px; }
+.team-info p { font-size: 0.8rem; color: var(--gold); font-weight: 600; margin-bottom: 12px; }
+.team-info span { font-size: 0.8rem; color: var(--steel-light); }
+
+/* ── FLOOR PLANS ── */
+.plans-hero { padding: 140px 5% 80px; background: var(--charcoal); }
+.plans-hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 700; color: var(--white);
+  margin-bottom: 20px;
+}
+.plans-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+}
+.plan-card {
+  background: var(--white); border-radius: var(--radius);
+  overflow: hidden; border: 1px solid var(--border);
+  transition: var(--transition);
+}
+.plan-card:hover { box-shadow: var(--shadow-strong); transform: translateY(-6px); }
+.plan-img { height: 220px; overflow: hidden; background: var(--off-white); }
+.plan-img img { width: 100%; height: 100%; object-fit: cover; }
+.plan-body { padding: 28px; }
+.plan-type {
+  display: inline-block; background: var(--blue-light); color: var(--blue);
+  padding: 4px 12px; border-radius: 100px;
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 1px;
+  text-transform: uppercase; margin-bottom: 12px;
+}
+.plan-body h3 { font-size: 1.1rem; font-weight: 700; color: var(--charcoal); margin-bottom: 8px; }
+.plan-specs { display: flex; gap: 16px; margin: 16px 0; flex-wrap: wrap; }
+.plan-spec { font-size: 0.8rem; color: var(--steel); display: flex; align-items: center; gap: 4px; }
+
+/* ── CONTACT ── */
+.contact-hero { padding: 140px 5% 80px; background: var(--blue); }
+.contact-hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 700; color: var(--white);
+  margin-bottom: 20px;
+}
+.contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 60px; align-items: start; }
+.contact-info { display: flex; flex-direction: column; gap: 32px; }
+.contact-item { display: flex; gap: 20px; align-items: flex-start; }
+.contact-icon {
+  width: 48px; height: 48px; background: var(--blue-light);
+  border-radius: 10px; display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.contact-icon svg { width: 22px; height: 22px; color: var(--blue); }
+.contact-item h3 { font-size: 0.85rem; font-weight: 700; color: var(--steel-light); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+.contact-item p { font-size: 0.95rem; color: var(--charcoal); line-height: 1.6; }
+.contact-form { background: var(--off-white); border-radius: var(--radius); padding: 44px; }
+.contact-form h2 { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 700; color: var(--charcoal); margin-bottom: 32px; }
+.light-form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 20px; }
+.light-form-group label { font-size: 0.8rem; font-weight: 600; color: var(--steel); text-transform: uppercase; letter-spacing: 0.5px; }
+.light-form-group input, .light-form-group select, .light-form-group textarea {
+  background: var(--white); border: 1px solid var(--border);
+  color: var(--charcoal); padding: 14px 18px; border-radius: 8px;
+  font-size: 0.95rem; font-family: 'Outfit', sans-serif;
+  transition: var(--transition); outline: none; resize: vertical;
+}
+.light-form-group input:focus, .light-form-group select:focus, .light-form-group textarea:focus {
+  border-color: var(--blue); box-shadow: 0 0 0 3px rgba(26,58,143,0.1);
+}
+.map-embed {
+  border-radius: var(--radius); overflow: hidden; height: 400px;
+  margin-top: 60px; border: 1px solid var(--border);
+}
+.map-embed iframe { width: 100%; height: 100%; border: none; }
+
+/* ── CONSULTATION ── */
+.consult-hero { padding: 140px 5% 60px; background: linear-gradient(135deg, var(--gold) 0%, #a0762c 100%); }
+.consult-hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 700; color: var(--white);
+  margin-bottom: 20px;
+}
+.consult-form-wrapper { max-width: 760px; margin: 0 auto; }
+.consult-form {
+  background: var(--white); border-radius: var(--radius); padding: 52px;
+  box-shadow: var(--shadow-strong);
+}
+.consult-form h2 { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 700; color: var(--charcoal); margin-bottom: 8px; }
+.consult-form p { color: var(--steel); font-size: 0.9rem; margin-bottom: 40px; }
+.consult-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+/* ── BLOG ── */
+.blog-hero { padding: 140px 5% 80px; background: var(--off-white); }
+.blog-hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 700; color: var(--charcoal);
+  margin-bottom: 20px;
+}
+.blog-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 32px;
+}
+.blog-card {
+  background: var(--white); border-radius: var(--radius);
+  overflow: hidden; border: 1px solid var(--border);
+  transition: var(--transition);
+}
+.blog-card:hover { box-shadow: var(--shadow-strong); transform: translateY(-4px); }
+.blog-img { height: 220px; overflow: hidden; }
+.blog-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+.blog-card:hover .blog-img img { transform: scale(1.05); }
+.blog-body { padding: 28px; }
+.blog-meta { display: flex; gap: 12px; margin-bottom: 12px; align-items: center; }
+.blog-category {
+  background: var(--blue-light); color: var(--blue);
+  padding: 3px 10px; border-radius: 100px;
+  font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;
+}
+.blog-date { font-size: 0.75rem; color: var(--steel-light); }
+.blog-body h3 { font-size: 1.05rem; font-weight: 700; color: var(--charcoal); margin-bottom: 12px; line-height: 1.4; }
+.blog-body p { font-size: 0.85rem; color: var(--steel); line-height: 1.7; margin-bottom: 20px; }
+.blog-link { color: var(--blue); font-size: 0.85rem; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+.blog-link:hover { color: var(--gold); }
+
+/* ── BEFORE / AFTER ── */
+.before-after-container { max-width: 900px; margin: 0 auto; }
+.before-after-slider {
+  position: relative; border-radius: var(--radius); overflow: hidden;
+  cursor: col-resize; height: 500px;
+}
+.ba-before, .ba-after { position: absolute; inset: 0; }
+.ba-before img, .ba-after img { width: 100%; height: 100%; object-fit: cover; }
+.ba-after { clip-path: inset(0 50% 0 0); }
+.ba-divider {
+  position: absolute; top: 0; bottom: 0; left: 50%;
+  width: 3px; background: var(--white); transform: translateX(-50%);
+  z-index: 2;
+}
+.ba-handle {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 48px; height: 48px; border-radius: 50%;
+  background: var(--white); z-index: 3;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3); cursor: col-resize;
+}
+.ba-label {
+  position: absolute; top: 20px;
+  background: rgba(0,0,0,0.6); color: white;
+  padding: 6px 14px; border-radius: 100px; font-size: 0.75rem; font-weight: 700;
+  letter-spacing: 1px; text-transform: uppercase;
+}
+.ba-label-before { left: 20px; }
+.ba-label-after { right: 20px; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--charcoal); color: var(--white); padding: 80px 5% 40px;
+  position: relative;
+}
+footer::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--blue), var(--gold), var(--blue));
+}
+.footer-grid {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 60px;
+  margin-bottom: 60px;
+}
+.footer-brand { max-width: 320px; }
+.footer-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem; font-weight: 700; color: var(--white);
+  margin-bottom: 4px; display: block;
+}
+.footer-logo-sub { font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); }
+.footer-desc { font-size: 0.85rem; color: rgba(255,255,255,0.55); line-height: 1.8; margin-top: 16px; margin-bottom: 28px; }
+.footer-social { display: flex; gap: 12px; }
+.social-btn {
+  width: 38px; height: 38px; border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.15);
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(255,255,255,0.6); text-decoration: none;
+  font-size: 0.9rem; transition: var(--transition);
+}
+.social-btn:hover { background: var(--gold); border-color: var(--gold); color: var(--white); }
+.footer-col h4 { font-size: 0.75rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 24px; }
+.footer-links { display: flex; flex-direction: column; gap: 10px; }
+.footer-links a {
+  font-size: 0.85rem; color: rgba(255,255,255,0.55);
+  text-decoration: none; transition: var(--transition); cursor: pointer;
+}
+.footer-links a:hover { color: var(--white); padding-left: 4px; }
+.footer-contact-items { display: flex; flex-direction: column; gap: 16px; }
+.footer-contact-item { display: flex; gap: 12px; align-items: flex-start; }
+.footer-contact-item svg { width: 16px; height: 16px; color: var(--gold); flex-shrink: 0; margin-top: 2px; }
+.footer-contact-item span { font-size: 0.82rem; color: rgba(255,255,255,0.55); line-height: 1.6; }
+.footer-bottom {
+  padding-top: 32px; border-top: 1px solid rgba(255,255,255,0.1);
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 12px;
+}
+.footer-bottom span { font-size: 0.78rem; color: rgba(255,255,255,0.35); }
+
+/* ── FLOATING ELEMENTS ── */
+.whatsapp-float {
+  position: fixed; bottom: 32px; right: 32px; z-index: 500;
+  width: 58px; height: 58px; border-radius: 50%;
+  background: #25D366; box-shadow: 0 4px 24px rgba(37,211,102,0.5);
+  display: flex; align-items: center; justify-content: center;
+  text-decoration: none; transition: var(--transition);
+  animation: float 3s ease-in-out infinite;
+}
+.whatsapp-float:hover { transform: scale(1.1); box-shadow: 0 8px 32px rgba(37,211,102,0.6); }
+.whatsapp-float svg { width: 28px; height: 28px; fill: white; }
+
+/* ── LEAD POPUP ── */
+.lead-popup {
+  position: fixed; bottom: 32px; left: 32px; z-index: 490;
+  background: var(--white); border-radius: var(--radius);
+  padding: 24px; width: 320px;
+  box-shadow: var(--shadow-strong);
+  border-top: 4px solid var(--gold);
+  transform: translateY(120%); transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.lead-popup.show { transform: translateY(0); }
+.lead-popup-close {
+  position: absolute; top: 12px; right: 12px;
+  width: 24px; height: 24px; border-radius: 50%;
+  background: var(--off-white); border: none; cursor: pointer;
+  font-size: 0.8rem; color: var(--steel); display: flex;
+  align-items: center; justify-content: center;
+}
+.lead-popup h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 700; color: var(--charcoal); margin-bottom: 6px; }
+.lead-popup p { font-size: 0.8rem; color: var(--steel); margin-bottom: 16px; }
+.lead-popup input {
+  width: 100%; padding: 10px 14px; border: 1px solid var(--border);
+  border-radius: 6px; font-size: 0.85rem; font-family: 'Outfit', sans-serif;
+  outline: none; margin-bottom: 10px; transition: var(--transition);
+}
+.lead-popup input:focus { border-color: var(--blue); }
+.lead-popup .btn-primary { width: 100%; justify-content: center; padding: 12px; font-size: 0.82rem; }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(1.5); } }
+@keyframes scrollDown { 0% { top: -100%; } 100% { top: 100%; } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ── PAGE TRANSITION ── */
+.page-loader {
+  position: fixed; inset: 0; background: var(--charcoal); z-index: 9998;
+  display: flex; align-items: center; justify-content: center;
+  pointer-events: none; opacity: 0; transition: opacity 0.3s ease;
+}
+.page-loader.loading { opacity: 1; pointer-events: all; }
+.loader-inner {
+  text-align: center;
+}
+.loader-icon {
+  width: 48px; height: 48px; border: 3px solid rgba(255,255,255,0.1);
+  border-top-color: var(--gold); border-radius: 50%;
+  animation: spin 0.8s linear infinite; margin: 0 auto 16px;
+}
+.loader-text { font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.4); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+  .projects-masonry { grid-template-columns: repeat(2, 1fr); }
+  .project-item.wide { grid-column: span 1; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+  .about-story { grid-template-columns: 1fr; gap: 40px; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .process-timeline::before { left: 32px; }
+  .process-step { grid-template-columns: 64px 1fr; }
+  .process-step:nth-child(even) .process-content-left { order: 2; }
+  .process-step:nth-child(even) .process-content-right { order: 3; text-align: left; }
+  .process-step:nth-child(even) .process-dot { order: 1; }
+  .process-dot { margin: 0; }
+  .process-content-right { display: none; }
+}
+@media (max-width: 768px) {
+  nav { padding: 0 4%; }
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .hero-content { padding: 120px 4% 80px; }
+  .hero-stats { flex-direction: row; overflow-x: auto; gap: 0; }
+  .hero-stat { min-width: 140px; }
+  section { padding: 72px 4%; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .stat-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.15); }
+  .stat-item:nth-child(odd) { border-right: 1px solid rgba(255,255,255,0.15); }
+  .stat-item:last-child { border-bottom: none; }
+  .projects-masonry { grid-template-columns: 1fr; }
+  .project-item.tall, .project-item.wide { grid-row: auto; grid-column: auto; }
+  .estimator-grid { grid-template-columns: 1fr; }
+  .estimator-wrapper { padding: 28px; }
+  .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+  .process-step { grid-template-columns: 50px 1fr; gap: 16px; }
+  .consult-grid { grid-template-columns: 1fr; }
+  .before-after-slider { height: 280px; }
+  .hero-btns { flex-direction: column; align-items: flex-start; }
+  .hero-btns a, .hero-btns button { width: 100%; justify-content: center; }
+  .lead-popup { left: 16px; right: 16px; bottom: 100px; width: auto; }
+  .whatsapp-float { bottom: 20px; right: 20px; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+}
+
+/* ── GLASS CARDS ── */
+.glass-card {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: var(--radius);
+}
+
+/* ── NOTIFICATION ── */
+.notification {
+  position: fixed; top: 100px; right: 24px; z-index: 600;
+  background: var(--charcoal); color: var(--white); padding: 16px 24px;
+  border-radius: 10px; font-size: 0.88rem;
+  box-shadow: var(--shadow-strong); transform: translateX(200%);
+  transition: transform 0.4s ease; border-left: 4px solid var(--gold);
+}
+.notification.show { transform: translateX(0); }
+</style>
+</head>
+<body>
+
+<!-- SCROLL PROGRESS -->
+<div id="scroll-progress"></div>
+
+<!-- PAGE LOADER -->
+<div class="page-loader" id="loader">
+  <div class="loader-inner">
+    <div class="loader-icon"></div>
+    <div class="loader-text">Sab Builders</div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a class="nav-logo" href="#" onclick="navigate('home')">
+    <div class="nav-logo-icon">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C9973A" stroke-width="2">
+        <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+        <polyline points="9,22 9,12 15,12 15,22"/>
+      </svg>
+    </div>
+    <div class="nav-logo-text">
+      <span>Sab Builders</span>
+      <span>Est. 2010 · Kochi</span>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a href="#" onclick="navigate('home')" id="nav-home" class="nav-active">Home</a>
+    <a href="#" onclick="navigate('about')" id="nav-about">About</a>
+    <a href="#" onclick="navigate('services')" id="nav-services">Services</a>
+    <a href="#" onclick="navigate('projects')" id="nav-projects">Projects</a>
+    <a href="#" onclick="navigate('plans')" id="nav-plans">Floor Plans</a>
+    <a href="#" onclick="navigate('blog')" id="nav-blog">Blog</a>
+    <a href="#" onclick="navigate('contact')" id="nav-contact">Contact</a>
+    <a href="#" onclick="navigate('consultation')" class="nav-cta">Free Consultation</a>
+  </div>
+  <div class="hamburger" onclick="toggleMobile()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#" onclick="navigate('home');toggleMobile()">Home</a>
+  <a href="#" onclick="navigate('about');toggleMobile()">About</a>
+  <a href="#" onclick="navigate('services');toggleMobile()">Services</a>
+  <a href="#" onclick="navigate('projects');toggleMobile()">Projects</a>
+  <a href="#" onclick="navigate('plans');toggleMobile()">Floor Plans</a>
+  <a href="#" onclick="navigate('estimator');toggleMobile()">Cost Estimator</a>
+  <a href="#" onclick="navigate('blog');toggleMobile()">Blog</a>
+  <a href="#" onclick="navigate('contact');toggleMobile()">Contact</a>
+  <a href="#" onclick="navigate('consultation');toggleMobile()" style="color:var(--gold);font-weight:700;">Free Consultation →</a>
+</div>
+
+<!-- ========== HOME PAGE ========== -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-blueprint"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+      <div class="hero-badge">Kerala's No. 1 Budget Home Builder</div>
+      <h1>Build Your Dream Home With <span>Confidence</span></h1>
+      <p>Affordable. Elegant. Trusted Construction Solutions Across Kerala. From blueprints to keys — we build homes that last generations.</p>
+      <div class="hero-btns">
+        <a href="#" class="btn-primary" onclick="navigate('consultation')">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 014.4 12a19.79 19.79 0 01-3.07-8.67A2 2 0 013.34 1h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L7.91 8.96a16 16 0 006.13 6.13l1.32-1.32a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+          Get Free Consultation
+        </a>
+        <a href="#" class="btn-outline" onclick="navigate('projects')">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          View Projects
+        </a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="hero-stat-num counter" data-target="500">0</span>
+        <span class="hero-stat-label">Homes Built</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num counter" data-target="450">0</span>
+        <span class="hero-stat-label">Happy Clients</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num counter" data-target="14">0</span>
+        <span class="hero-stat-label">Years Experience</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">₹899</span>
+        <span class="hero-stat-label">Per Sq.Ft Onwards</span>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE -->
+  <section class="why-section">
+    <div class="section-header">
+      <div class="section-label">Why Choose Us</div>
+      <h2 class="section-title">The Sab Builders <span>Difference</span></h2>
+      <p class="section-sub">We combine 14 years of local expertise with modern construction techniques to deliver homes that exceed expectations — on time, within budget.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">
+          <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+        <h3>Transparent Pricing</h3>
+        <p>No hidden costs. Every project comes with a detailed itemized quote. What we quote is what you pay — guaranteed.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">
+          <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+        </div>
+        <h3>On-Time Delivery</h3>
+        <p>We've delivered 97% of projects on or ahead of schedule. Our systematic project management ensures zero unnecessary delays.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">
+          <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        </div>
+        <h3>Quality Assurance</h3>
+        <p>We use only premium, certified building materials. Every stage undergoes rigorous quality checks by our senior engineers.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">
+          <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <h3>Expert Team</h3>
+        <p>Our in-house team of architects, structural engineers, and site supervisors bring collective expertise of over 80 years combined.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">
+          <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+        </div>
+        <h3>Kerala-Specific Design</h3>
+        <p>Deep knowledge of local climate, soil conditions, vastu principles, and Kerala building regulations ensures optimal home design.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">
+          <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3>5-Year Warranty</h3>
+        <p>Every home comes with a comprehensive 5-year structural warranty and 2-year service warranty on all electrical & plumbing work.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES OVERVIEW -->
+  <section>
+    <div class="section-header">
+      <div class="section-label">Our Services</div>
+      <h2 class="section-title">End-to-End <span>Construction Solutions</span></h2>
+      <p class="section-sub">From the first drawing to the final key handover, we manage every aspect of your home construction journey.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=600&q=80" alt="Architectural Drawing">
+          <div class="service-overlay"></div>
+          <div class="service-badge">Popular</div>
+        </div>
+        <div class="service-body">
+          <div class="service-icon"><svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10,9 9,9 8,9"/></svg></div>
+          <h3>Architectural Drawing</h3>
+          <p>Professional 2D architectural plans crafted to maximize space utilization, natural light, and ventilation for Kerala's climate.</p>
+          <div class="service-benefits">
+            <div class="service-benefit">Vastu-compliant layouts</div>
+            <div class="service-benefit">Local regulation adherence</div>
+            <div class="service-benefit">Multiple revision rounds</div>
+          </div>
+          <a class="service-link" href="#" onclick="navigate('services')">Explore Service →</a>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1618221118493-9cfa1a1c00da?w=600&q=80" alt="3D Elevation Design">
+          <div class="service-overlay"></div>
+          <div class="service-badge">Trending</div>
+        </div>
+        <div class="service-body">
+          <div class="service-icon"><svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg></div>
+          <h3>3D Elevation Design</h3>
+          <p>Photorealistic 3D renderings of your dream home's exterior — visualize before a single brick is laid.</p>
+          <div class="service-benefits">
+            <div class="service-benefit">Photorealistic renders</div>
+            <div class="service-benefit">Day & night views</div>
+            <div class="service-benefit">Material visualization</div>
+          </div>
+          <a class="service-link" href="#" onclick="navigate('services')">Explore Service →</a>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=600&q=80" alt="Full Construction">
+          <div class="service-overlay"></div>
+          <div class="service-badge">Full Package</div>
+        </div>
+        <div class="service-body">
+          <div class="service-icon"><svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg></div>
+          <h3>Full Construction</h3>
+          <p>Complete turnkey construction from foundation to finishing. We handle everything — you just move in.</p>
+          <div class="service-benefits">
+            <div class="service-benefit">Foundation to furnishing</div>
+            <div class="service-benefit">Fixed-price contracts</div>
+            <div class="service-benefit">Monthly progress reports</div>
+          </div>
+          <a class="service-link" href="#" onclick="navigate('services')">Explore Service →</a>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:48px">
+      <a href="#" class="btn-blue" onclick="navigate('services')">View All Services →</a>
+    </div>
+  </section>
+
+  <!-- PROJECTS PREVIEW -->
+  <section class="projects-section">
+    <div class="section-header">
+      <div class="section-label" style="color:rgba(201,151,58,0.9)">Our Portfolio</div>
+      <h2 class="section-title">Featured <span style="color:var(--gold-light)">Projects</span></h2>
+      <p class="section-sub">500+ homes delivered across Kerala. Each project tells a story of trust, craftsmanship, and client satisfaction.</p>
+    </div>
+    <div class="project-filters">
+      <button class="filter-btn active">All Projects</button>
+      <button class="filter-btn">Budget Homes</button>
+      <button class="filter-btn">Modern Villas</button>
+      <button class="filter-btn">Kerala Traditional</button>
+      <button class="filter-btn">Ongoing</button>
+    </div>
+    <div class="projects-masonry">
+      <div class="project-item tall">
+        <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=700&q=80" alt="Modern Villa">
+        <div class="project-item-tag">Completed</div>
+        <div class="project-item-overlay"><h3>Prestige Villa, Thrissur</h3><p>2400 sq.ft · Modern Contemporary · ₹42 Lakhs</p></div>
+      </div>
+      <div class="project-item">
+        <img src="https://images.unsplash.com/photo-1572120360610-d971b9d7767c?w=700&q=80" alt="Budget Home">
+        <div class="project-item-tag">Budget</div>
+        <div class="project-item-overlay"><h3>Serene Home, Palakkad</h3><p>1200 sq.ft · Budget Modern · ₹18 Lakhs</p></div>
+      </div>
+      <div class="project-item">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&q=80" alt="Kerala Traditional">
+        <div class="project-item-tag">Traditional</div>
+        <div class="project-item-overlay"><h3>Heritage Home, Thrissur</h3><p>1800 sq.ft · Kerala Traditional · ₹28 Lakhs</p></div>
+      </div>
+      <div class="project-item wide">
+        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1000&q=80" alt="Luxury Villa">
+        <div class="project-item-tag">Premium</div>
+        <div class="project-item-overlay"><h3>Skyline Residence, Kochi</h3><p>3200 sq.ft · Luxury Contemporary · ₹68 Lakhs</p></div>
+      </div>
+      <div class="project-item">
+        <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=700&q=80" alt="Modern Home">
+        <div class="project-item-tag">Ongoing</div>
+        <div class="project-item-overlay"><h3>Green Villa, Kozhikode</h3><p>1650 sq.ft · Eco Modern · ₹24 Lakhs</p></div>
+      </div>
+      <div class="project-item">
+        <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=700&q=80" alt="Budget Modern">
+        <div class="project-item-tag">Budget</div>
+        <div class="project-item-overlay"><h3>Smart Home, Calicut</h3><p>1100 sq.ft · Smart Budget · ₹16 Lakhs</p></div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:48px">
+      <a href="#" class="btn-primary" onclick="navigate('projects')">View All Projects →</a>
+    </div>
+  </section>
+
+  <!-- PROCESS TIMELINE -->
+  <section class="process-section">
+    <div class="section-header section-header-center">
+      <div class="section-label">How We Work</div>
+      <h2 class="section-title">Our Proven <span>Construction Process</span></h2>
+      <p class="section-sub">A streamlined 6-step process that takes your project from dream to delivery with precision and transparency.</p>
+    </div>
+    <div class="process-timeline">
+      <div class="process-step reveal">
+        <div class="process-content">
+          <h3>Free Consultation</h3>
+          <p>We begin with a detailed conversation about your vision, budget, and timeline. Our experts assess your plot and provide initial feasibility guidance at zero cost.</p>
+        </div>
+        <div class="process-dot">01</div>
+        <div class="process-content process-content-right">
+          <h3>Free Consultation</h3>
+          <p>We begin with a detailed conversation about your vision, budget, and timeline. Our experts assess your plot and provide initial feasibility guidance at zero cost.</p>
+        </div>
+      </div>
+      <div class="process-step reveal">
+        <div class="process-content">
+          <h3>Design & Planning</h3>
+          <p>Our architects create detailed architectural drawings, 3D elevations, and structural plans. You'll see exactly how your home will look before construction begins.</p>
+        </div>
+        <div class="process-dot">02</div>
+        <div class="process-content process-content-right">
+          <h3>Design & Planning</h3>
+          <p>Our architects create detailed architectural drawings, 3D elevations, and structural plans.</p>
+        </div>
+      </div>
+      <div class="process-step reveal">
+        <div class="process-content">
+          <h3>Approvals & Sanctions</h3>
+          <p>We handle all government approvals, building permits, and sanction drawings on your behalf. Zero hassle, complete compliance.</p>
+        </div>
+        <div class="process-dot">03</div>
+        <div class="process-content process-content-right">
+          <h3>Approvals & Sanctions</h3>
+          <p>We handle all government approvals, building permits, and sanction drawings on your behalf.</p>
+        </div>
+      </div>
+      <div class="process-step reveal">
+        <div class="process-content">
+          <h3>Construction Begins</h3>
+          <p>Ground-breaking with a comprehensive site plan. Our experienced team begins with a strong foundation using premium certified materials.</p>
+        </div>
+        <div class="process-dot">04</div>
+        <div class="process-content process-content-right">
+          <h3>Construction Begins</h3>
+          <p>Ground-breaking with a comprehensive site plan. Our experienced team begins with a strong foundation.</p>
+        </div>
+      </div>
+      <div class="process-step reveal">
+        <div class="process-content">
+          <h3>Quality Supervision</h3>
+          <p>Daily site supervision by qualified engineers. Monthly inspection reports with photographic evidence. Real-time WhatsApp updates to keep you informed.</p>
+        </div>
+        <div class="process-dot">05</div>
+        <div class="process-content process-content-right">
+          <h3>Quality Supervision</h3>
+          <p>Daily site supervision by qualified engineers. Monthly inspection reports with photographic evidence.</p>
+        </div>
+      </div>
+      <div class="process-step reveal">
+        <div class="process-content">
+          <h3>Key Handover</h3>
+          <p>Final inspection, snag list clearance, and a grand key handover ceremony. Your dream home, delivered as promised.</p>
+        </div>
+        <div class="process-dot" style="background:var(--gold);border-color:var(--gold);color:white">06</div>
+        <div class="process-content process-content-right">
+          <h3>Key Handover</h3>
+          <p>Final inspection, snag list clearance, and a grand key handover ceremony. Your dream home, delivered as promised.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BEFORE / AFTER -->
+  <section style="background:var(--off-white)">
+    <div class="section-header section-header-center">
+      <div class="section-label">Transformations</div>
+      <h2 class="section-title">Before & After <span>Showcase</span></h2>
+      <p class="section-sub">Drag the slider to see the dramatic transformation we bring to every project.</p>
+    </div>
+    <div class="before-after-container">
+      <div class="before-after-slider" id="baSlider">
+        <div class="ba-before">
+          <img src="https://images.unsplash.com/photo-1590674899484-d5640e854abe?w=900&q=80" alt="Before">
+        </div>
+        <div class="ba-after" id="baAfter">
+          <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=900&q=80" alt="After">
+        </div>
+        <div class="ba-divider" id="baDivider"></div>
+        <div class="ba-handle" id="baHandle">
+          <svg width="20" height="20" fill="none" stroke="var(--blue)" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l-6-6 6-6M15 6l6 6-6 6"/></svg>
+        </div>
+        <div class="ba-label ba-label-before">Before</div>
+        <div class="ba-label ba-label-after">After</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESTIMATOR TEASER -->
+  <section class="estimator-section">
+    <div class="section-header section-header-center">
+      <div class="section-label" style="color:rgba(201,151,58,0.9);justify-content:center">Cost Estimator</div>
+      <h2 class="section-title" style="color:var(--white)">Estimate Your <span style="color:var(--gold-light)">Budget Instantly</span></h2>
+      <p class="section-sub" style="margin:0 auto">Get a ballpark estimate for your home construction project in under 30 seconds.</p>
+    </div>
+    <div class="estimator-wrapper">
+      <div class="estimator-grid">
+        <div class="form-group">
+          <label>Plot Size (Cents)</label>
+          <input type="number" id="plotSize" placeholder="e.g. 8" min="1" max="200">
+        </div>
+        <div class="form-group">
+          <label>Built-up Area (Sq.Ft)</label>
+          <input type="number" id="builtArea" placeholder="e.g. 1500" min="500">
+        </div>
+        <div class="form-group">
+          <label>Number of Floors</label>
+          <select id="floors">
+            <option value="1">Ground Floor (1 Floor)</option>
+            <option value="1.6">Ground + 1st Floor</option>
+            <option value="2.1">Ground + 2 Floors</option>
+            <option value="2.5">Ground + 3 Floors</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Finish Type</label>
+          <select id="finish">
+            <option value="899">Standard Finish (₹899/sqft)</option>
+            <option value="1200">Premium Finish (₹1200/sqft)</option>
+            <option value="1650">Luxury Finish (₹1650/sqft)</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn-primary" style="width:100%;justify-content:center;margin-bottom:24px" onclick="calculateEstimate()">Calculate My Budget →</button>
+      <div class="estimate-result" id="estimateResult">
+        <div class="estimate-label">ESTIMATED CONSTRUCTION COST</div>
+        <div class="estimate-value" id="estimateValue">₹0</div>
+        <div class="estimate-note" id="estimateNote">*Approximate estimate. Final quote varies based on site conditions and specifications.</div>
+        <div style="margin-top:20px">
+          <a href="#" class="btn-primary" onclick="navigate('consultation')" style="justify-content:center;width:100%;margin-top:8px">Get Detailed Quote →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials-section">
+    <div class="section-header section-header-center">
+      <div class="section-label">Client Reviews</div>
+      <h2 class="section-title">What Our <span>Clients Say</span></h2>
+      <p class="section-sub">Don't take our word for it. Here's what 450+ happy homeowners have to say about Sab Builders.</p>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">Sab Builders built our 1800 sqft home in Thrissur within 11 months and under budget. The quality of workmanship is outstanding. Their transparency throughout the process was commendable. Highly recommended!</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">RS</div>
+          <div><div class="author-name">Rajesh Subramaniam</div><div class="author-location">Thrissur, Kerala</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">The 3D elevation they created for our home was exactly what we wanted. When the actual building came up, it matched perfectly! The team is professional, punctual, and the finishing quality is excellent.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">PM</div>
+          <div><div class="author-name">Priya Menon</div><div class="author-location">Ernakulam, Kochi</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">As an NRI, I was worried about managing construction from abroad. Sab Builders's weekly WhatsApp updates and dedicated supervisor made the entire process stress-free. Our home is beautiful!</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">AK</div>
+          <div><div class="author-name">Anoop Kumar</div><div class="author-location">NRI · Kozhikode Origin</div></div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:48px">
+      <a href="#" class="btn-blue" onclick="navigate('testimonials')">Read More Reviews →</a>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats-section">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <span class="stat-number"><span class="stat-counter" data-target="500">0</span>+</span>
+        <div class="stat-label">Homes Built</div>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number"><span class="stat-counter" data-target="450">0</span>+</span>
+        <div class="stat-label">Happy Clients</div>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number"><span class="stat-counter" data-target="14">0</span></span>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number"><span class="stat-counter" data-target="97">0</span>%</span>
+        <div class="stat-label">On-Time Delivery</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <div class="cta-banner">
+    <h2>Ready to Build Your Dream Home?</h2>
+    <p>Get a free consultation with our expert architects and engineers. No obligation, completely free.</p>
+    <div class="hero-btns" style="justify-content:center">
+      <a href="#" class="btn-primary" onclick="navigate('consultation')">Book Free Consultation →</a>
+      <a href="tel:+914842000000" class="btn-outline">📞 Call: +91 484 200 0000</a>
+    </div>
+  </div>
+
+</div>
+<!-- END HOME PAGE -->
+
+<!-- ========== ABOUT PAGE ========== -->
+<div class="page" id="page-about">
+  <div class="about-hero">
+    <div class="section-label" style="color:rgba(201,151,58,0.8)">Our Story</div>
+    <h1>Building Kerala's Best<br>Homes Since 2010</h1>
+    <p>From a small architectural firm in Kochi to Kerala's most trusted construction brand — our journey is built on trust, quality, and client satisfaction.</p>
+  </div>
+  <section>
+    <div class="about-story">
+      <div class="about-story-img reveal">
+        <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=700&q=80" alt="Our Story">
+      </div>
+      <div class="reveal">
+        <div class="section-label">Company Story</div>
+        <h2 class="section-title">14 Years of <span>Excellence</span></h2>
+        <p class="section-sub" style="max-width:100%">Sab Builders was founded in 2010 by a group of passionate architects and engineers who believed that quality construction should be accessible to every family — not just the privileged few.</p>
+        <br>
+        <p style="color:var(--steel);line-height:1.8;font-size:0.95rem">Starting with just 3 projects in our first year in Ernakulam, we've grown to a full-service construction firm delivering 60+ homes annually across all major districts of Kerala. Our growth has been entirely organic — driven by client referrals and an uncompromising commitment to quality.</p>
+        <br>
+        <p style="color:var(--steel);line-height:1.8;font-size:0.95rem">Today, with a team of 45+ professionals including architects, structural engineers, site supervisors, and interior coordinators, we are proud to be Kerala's No.1 budget home builder.</p>
+        <div style="display:flex;gap:32px;margin-top:36px">
+          <div><div style="font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:700;color:var(--blue)">500+</div><div style="font-size:0.8rem;color:var(--steel);text-transform:uppercase;letter-spacing:1px">Projects Completed</div></div>
+          <div><div style="font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:700;color:var(--blue)">45+</div><div style="font-size:0.8rem;color:var(--steel);text-transform:uppercase;letter-spacing:1px">Team Members</div></div>
+          <div><div style="font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:700;color:var(--blue)">14</div><div style="font-size:0.8rem;color:var(--steel);text-transform:uppercase;letter-spacing:1px">Districts Served</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section style="background:var(--off-white)">
+    <div class="section-header section-header-center">
+      <div class="section-label">Our Foundation</div>
+      <h2 class="section-title">Vision, Mission & <span>Values</span></h2>
+    </div>
+    <div class="values-grid">
+      <div class="value-card reveal">
+        <h3>🎯 Our Vision</h3>
+        <p>To make quality home construction accessible to every Kerala family, regardless of budget, while maintaining the highest standards of craftsmanship and integrity.</p>
+      </div>
+      <div class="value-card reveal">
+        <h3>🚀 Our Mission</h3>
+        <p>Deliver transparent, on-time, and within-budget construction solutions that transform clients' dreams into reality through innovation and expert craftsmanship.</p>
+      </div>
+      <div class="value-card reveal">
+        <h3>💎 Quality First</h3>
+        <p>We never compromise on materials or workmanship. Every home we build must meet our rigorous internal quality standards before handover.</p>
+      </div>
+      <div class="value-card reveal">
+        <h3>🤝 Client Trust</h3>
+        <p>Complete transparency in pricing, timelines, and progress. We treat every client's investment as if it were our own.</p>
+      </div>
+      <div class="value-card reveal">
+        <h3>🌿 Sustainability</h3>
+        <p>Incorporating eco-friendly building practices, energy efficiency, and sustainable materials in all our projects for a greener Kerala.</p>
+      </div>
+      <div class="value-card reveal">
+        <h3>⚡ Innovation</h3>
+        <p>Constantly adopting new construction technologies, materials, and design trends to deliver modern homes at competitive prices.</p>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="section-header section-header-center">
+      <div class="section-label">The Team</div>
+      <h2 class="section-title">Meet Our <span>Expert Team</span></h2>
+    </div>
+    <div class="team-grid">
+      <div class="team-card reveal">
+        <div class="team-img"><img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&q=80" alt="CEO"></div>
+        <div class="team-info"><h3>Suresh Kumar</h3><p>Founder & CEO</p><span>M.Tech Civil Engineering · 20 years experience</span></div>
+      </div>
+      <div class="team-card reveal">
+        <div class="team-img"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=80" alt="Architect"></div>
+        <div class="team-info"><h3>Divya Krishnan</h3><p>Chief Architect</p><span>B.Arch, MURP · 15 years experience</span></div>
+      </div>
+      <div class="team-card reveal">
+        <div class="team-img"><img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&q=80" alt="Engineer"></div>
+        <div class="team-info"><h3>Arun Menon</h3><p>Structural Engineer</p><span>M.Tech Structures · 12 years experience</span></div>
+      </div>
+      <div class="team-card reveal">
+        <div class="team-img"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&q=80" alt="Interior"></div>
+        <div class="team-info"><h3>Meera Nair</h3><p>Interior Coordinator</p><span>B.Des Interior Design · 10 years experience</span></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ========== SERVICES PAGE ========== -->
+<div class="page" id="page-services">
+  <div class="about-hero">
+    <div class="section-label" style="color:rgba(201,151,58,0.8)">What We Offer</div>
+    <h1>Comprehensive<br>Construction Services</h1>
+    <p>From the first drawing to the final key — every service you need under one trusted roof.</p>
+  </div>
+  <section>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-img"><img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=600&q=80" alt="Architectural Drawing"><div class="service-overlay"></div></div>
+        <div class="service-body">
+          <div class="service-icon"><svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/></svg></div>
+          <h3>Architectural Drawing</h3>
+          <p>Professional 2D floor plans and architectural drawings crafted to Kerala standards with vastu compliance, local regulations, and climate-appropriate design.</p>
+          <div class="service-benefits">
+            <div class="service-benefit">Ground floor to multi-storey plans</div>
+            <div class="service-benefit">Vastu-compliant layouts</div>
+            <div class="service-benefit">Unlimited revisions until satisfied</div>
+            <div class="service-benefit">Detailed section drawings</div>
+          </div>
+          <a class="service-link" href="#" onclick="navigate('consultation')">Get Quote →</a>
+        </div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-img"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=80" alt="Sanction Drawing"><div class="service-overlay"></div></div>
+        <div class="service-body">
+          <div class="service-icon"><svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+          <h3>Sanction Drawing</h3>
+          <p>Complete building permit drawings and documentation as per Kerala Municipality / Panchayat regulations. We handle the entire approval process.</p>
+          <div class="service-benefits">
+            <div class="service-benefit">Municipality & Panchayat approvals</div>
+            <div class="service-benefit">KUFOS & KSPCB clearances</div>
+            <div class="service-benefit">Fast-track processing</div>
+            <div class="service-benefit">Door-to-door document handling</div>
+          </div>
+          <a class="service-link" href="#" onclick="navigate('consultation')">Get Quote →</a>
+        </div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-img"><img src="https://images.unsplash.com/photo-1618221118493-9cfa1a1c00da?w=600&q=80" alt="3D Elevation"><div class="service-overlay"></div><div class="service-badge">Most Popular</div></div>
+        <div class="service-body">
+          <div class="service-icon"><svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg></div>
+          <h3>3D Elevation Design</h3>
+          <p>Stunning photorealistic 3D renders of your home's exterior and interior. Visualize every corner before construction begins.</p>
+          <div class="service-benefits">
+            <div class="service-benefit">Exterior 3D rendering</div>
+            <div class="service-benefit">Interior visualization</div>
+            <div class="service-benefit">Day & night views</div>
+            <div class="service-benefit">Material & color variations</div>
+          </div>
+          <a class="service-link" href="#" onclick="navigate('consultation')">Get Quote →</a>
+        </div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-img"><img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=600&q=80" alt="Construction"><div class="service-overlay"></div><div class="service-badge">Full Package</div></div>
+        <div class="service-body">
+          <div class="service-icon"><svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg></div>
+          <h3>Full Construction</h3>
+          <p>Complete turnkey home construction from foundation to finishing. Fixed-price contracts with no hidden costs — just move in.</p>
+          <div class="service-benefits">
+            <div class="service-benefit">Foundation to interior finishing</div>
+            <div class="service-benefit">Fixed-price guarantee</div>
+            <div class="service-benefit">Daily site supervision</div>
+            <div class="service-benefit">5-year structural warranty</div>
+          </div>
+          <a class="service-link" href="#" onclick="navigate('consultation')">Get Quote →</a>
+        </div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-img"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80" alt="Consulting"><div class="service-overlay"></div></div>
+        <div class="service-body">
+          <div class="service-icon"><svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
+          <h3>Construction Consulting</h3>
+          <p>Expert consultation on design decisions, material selection, cost optimization, and construction best practices for self-build clients.</p>
+          <div class="service-benefits">
+            <div class="service-benefit">Cost optimization advice</div>
+            <div class="service-benefit">Material specification</div>
+            <div class="service-benefit">Technical guidance</div>
+            <div class="service-benefit">Ongoing support</div>
+          </div>
+          <a class="service-link" href="#" onclick="navigate('consultation')">Get Quote →</a>
+        </div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-img"><img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=600&q=80" alt="Interior"><div class="service-overlay"></div></div>
+        <div class="service-body">
+          <div class="service-icon"><svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+          <h3>Interior Coordination</h3>
+          <p>Complete interior design and coordination — from modular kitchen and wardrobes to false ceiling, flooring, and lighting design.</p>
+          <div class="service-benefits">
+            <div class="service-benefit">Modular kitchen design</div>
+            <div class="service-benefit">False ceiling & lighting</div>
+            <div class="service-benefit">Flooring & tiling</div>
+            <div class="service-benefit">Complete coordination</div>
+          </div>
+          <a class="service-link" href="#" onclick="navigate('consultation')">Get Quote →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="cta-banner">
+    <h2>Not Sure Which Service You Need?</h2>
+    <p>Our experts will guide you through the right services for your project. Book a free 30-minute consultation.</p>
+    <div class="hero-btns" style="justify-content:center">
+      <a href="#" class="btn-primary" onclick="navigate('consultation')">Book Free Consultation →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ========== PROJECTS PAGE ========== -->
+<div class="page" id="page-projects">
+  <div class="about-hero" style="background:linear-gradient(135deg,var(--charcoal) 0%,#0d1a3a 100%)">
+    <div class="section-label" style="color:rgba(201,151,58,0.8)">Our Portfolio</div>
+    <h1 style="color:white">500+ Homes Built<br>Across Kerala</h1>
+    <p style="color:rgba(255,255,255,0.7)">Every project is a testament to our craftsmanship, dedication, and the trust our clients place in us.</p>
+  </div>
+  <section class="projects-section" style="background:var(--charcoal)">
+    <div class="project-filters">
+      <button class="filter-btn active" onclick="filterProjects(this,'all')">All Projects</button>
+      <button class="filter-btn" onclick="filterProjects(this,'budget')">Budget Homes</button>
+      <button class="filter-btn" onclick="filterProjects(this,'villa')">Modern Villas</button>
+      <button class="filter-btn" onclick="filterProjects(this,'traditional')">Kerala Traditional</button>
+      <button class="filter-btn" onclick="filterProjects(this,'ongoing')">Ongoing</button>
+      <button class="filter-btn" onclick="filterProjects(this,'completed')">Completed</button>
+    </div>
+    <div class="projects-masonry" id="projectsGrid">
+      <div class="project-item tall" data-cat="villa completed">
+        <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=700&q=80" alt="">
+        <div class="project-item-tag">Modern Villa</div>
+        <div class="project-item-overlay"><h3>Prestige Villa, Thrissur</h3><p>2400 sq.ft · ₹42 Lakhs · Completed 2024</p></div>
+      </div>
+      <div class="project-item" data-cat="budget completed">
+        <img src="https://images.unsplash.com/photo-1572120360610-d971b9d7767c?w=700&q=80" alt="">
+        <div class="project-item-tag">Budget</div>
+        <div class="project-item-overlay"><h3>Serene Home, Palakkad</h3><p>1200 sq.ft · ₹18 Lakhs</p></div>
+      </div>
+      <div class="project-item" data-cat="traditional completed">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&q=80" alt="">
+        <div class="project-item-tag">Traditional</div>
+        <div class="project-item-overlay"><h3>Heritage Home, Thrissur</h3><p>1800 sq.ft · ₹28 Lakhs</p></div>
+      </div>
+      <div class="project-item wide" data-cat="villa completed">
+        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1000&q=80" alt="">
+        <div class="project-item-tag">Luxury Villa</div>
+        <div class="project-item-overlay"><h3>Skyline Residence, Kochi</h3><p>3200 sq.ft · ₹68 Lakhs · Completed 2023</p></div>
+      </div>
+      <div class="project-item" data-cat="ongoing budget">
+        <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=700&q=80" alt="">
+        <div class="project-item-tag">Ongoing</div>
+        <div class="project-item-overlay"><h3>Green Villa, Kozhikode</h3><p>1650 sq.ft · ₹24 Lakhs</p></div>
+      </div>
+      <div class="project-item" data-cat="budget completed">
+        <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=700&q=80" alt="">
+        <div class="project-item-tag">Budget</div>
+        <div class="project-item-overlay"><h3>Smart Home, Calicut</h3><p>1100 sq.ft · ₹16 Lakhs</p></div>
+      </div>
+      <div class="project-item" data-cat="traditional completed">
+        <img src="https://images.unsplash.com/photo-1480074568708-e7b720bb3f09?w=700&q=80" alt="">
+        <div class="project-item-tag">Traditional</div>
+        <div class="project-item-overlay"><h3>Nalukettu Home, Thrissur</h3><p>2200 sq.ft · ₹38 Lakhs</p></div>
+      </div>
+      <div class="project-item tall" data-cat="villa ongoing">
+        <img src="https://images.unsplash.com/photo-1605276374104-dee2a0ed3cd6?w=700&q=80" alt="">
+        <div class="project-item-tag">Ongoing Villa</div>
+        <div class="project-item-overlay"><h3>Lakeside Villa, Alappuzha</h3><p>2800 sq.ft · ₹52 Lakhs</p></div>
+      </div>
+      <div class="project-item" data-cat="budget completed">
+        <img src="https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?w=700&q=80" alt="">
+        <div class="project-item-tag">Budget Modern</div>
+        <div class="project-item-overlay"><h3>Minimal Home, Kannur</h3><p>1350 sq.ft · ₹20 Lakhs</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ========== FLOOR PLANS PAGE ========== -->
+<div class="page" id="page-plans">
+  <div class="plans-hero">
+    <div class="section-label" style="color:rgba(201,151,58,0.8)">Floor Plans</div>
+    <h1>Ready-to-Build<br><span style="color:var(--gold-light)">Home Plans</span></h1>
+    <p style="color:rgba(255,255,255,0.7)">Choose from our library of tested, optimized floor plans — or let us design one from scratch.</p>
+  </div>
+  <section>
+    <div class="section-header">
+      <div class="section-label">Plan Catalog</div>
+      <h2 class="section-title">Browse Our <span>Floor Plan Library</span></h2>
+    </div>
+    <div class="plans-grid">
+      <div class="plan-card reveal">
+        <div class="plan-img"><img src="https://images.unsplash.com/photo-1560185007-cde436f6a4d0?w=600&q=80" alt="2BHK Plan"></div>
+        <div class="plan-body">
+          <span class="plan-type">2 BHK</span>
+          <h3>Compact Modern 2BHK</h3>
+          <p style="font-size:0.85rem;color:var(--steel);margin-bottom:12px">Ideal for small families. Efficient layout with maximum natural light.</p>
+          <div class="plan-specs">
+            <span class="plan-spec">📐 900–1200 sq.ft</span>
+            <span class="plan-spec">🏠 Ground Floor</span>
+            <span class="plan-spec">💰 From ₹12L</span>
+          </div>
+          <a href="#" class="btn-blue" onclick="navigate('consultation')" style="font-size:0.8rem;padding:10px 20px">Get This Plan →</a>
+        </div>
+      </div>
+      <div class="plan-card reveal">
+        <div class="plan-img"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="3BHK Plan"></div>
+        <div class="plan-body">
+          <span class="plan-type">3 BHK</span>
+          <h3>Family 3BHK with Study</h3>
+          <p style="font-size:0.85rem;color:var(--steel);margin-bottom:12px">Spacious 3-bedroom plan with dedicated study room and utility space.</p>
+          <div class="plan-specs">
+            <span class="plan-spec">📐 1400–1800 sq.ft</span>
+            <span class="plan-spec">🏠 G+1 Floor</span>
+            <span class="plan-spec">💰 From ₹22L</span>
+          </div>
+          <a href="#" class="btn-blue" onclick="navigate('consultation')" style="font-size:0.8rem;padding:10px 20px">Get This Plan →</a>
+        </div>
+      </div>
+      <div class="plan-card reveal">
+        <div class="plan-img"><img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&q=80" alt="Budget Plan"></div>
+        <div class="plan-body">
+          <span class="plan-type" style="background:#fef9e3;color:var(--gold)">Budget Special</span>
+          <h3>Ultra Budget 2BHK</h3>
+          <p style="font-size:0.85rem;color:var(--steel);margin-bottom:12px">Our most affordable plan. No compromises on structural quality.</p>
+          <div class="plan-specs">
+            <span class="plan-spec">📐 650–900 sq.ft</span>
+            <span class="plan-spec">🏠 Ground Floor</span>
+            <span class="plan-spec">💰 From ₹8.5L</span>
+          </div>
+          <a href="#" class="btn-blue" onclick="navigate('consultation')" style="font-size:0.8rem;padding:10px 20px">Get This Plan →</a>
+        </div>
+      </div>
+      <div class="plan-card reveal">
+        <div class="plan-img"><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=600&q=80" alt="Duplex Plan"></div>
+        <div class="plan-body">
+          <span class="plan-type" style="background:#e8eef9;color:var(--blue)">Duplex</span>
+          <h3>Modern Duplex Villa</h3>
+          <p style="font-size:0.85rem;color:var(--steel);margin-bottom:12px">Two-level duplex with open-plan living and premium aesthetics.</p>
+          <div class="plan-specs">
+            <span class="plan-spec">📐 2000–2800 sq.ft</span>
+            <span class="plan-spec">🏠 G+1 Floor</span>
+            <span class="plan-spec">💰 From ₹35L</span>
+          </div>
+          <a href="#" class="btn-blue" onclick="navigate('consultation')" style="font-size:0.8rem;padding:10px 20px">Get This Plan →</a>
+        </div>
+      </div>
+      <div class="plan-card reveal">
+        <div class="plan-img"><img src="https://images.unsplash.com/photo-1605276374104-dee2a0ed3cd6?w=600&q=80" alt="Villa Plan"></div>
+        <div class="plan-body">
+          <span class="plan-type" style="background:#f8f3e3;color:var(--gold)">Premium Villa</span>
+          <h3>Contemporary 4BHK Villa</h3>
+          <p style="font-size:0.85rem;color:var(--steel);margin-bottom:12px">Luxury villa plan with home theater, gym room, and landscaped garden.</p>
+          <div class="plan-specs">
+            <span class="plan-spec">📐 3000–4000 sq.ft</span>
+            <span class="plan-spec">🏠 G+1 Floor</span>
+            <span class="plan-spec">💰 From ₹55L</span>
+          </div>
+          <a href="#" class="btn-blue" onclick="navigate('consultation')" style="font-size:0.8rem;padding:10px 20px">Get This Plan →</a>
+        </div>
+      </div>
+      <div class="plan-card reveal">
+        <div class="plan-img"><img src="https://images.unsplash.com/photo-1480074568708-e7b720bb3f09?w=600&q=80" alt="Kerala Traditional"></div>
+        <div class="plan-body">
+          <span class="plan-type" style="background:#fff0e0;color:#c47a2a">Traditional</span>
+          <h3>Kerala Nalukettu Style</h3>
+          <p style="font-size:0.85rem;color:var(--steel);margin-bottom:12px">Classic Kerala architecture with inner courtyard, sloped roof, and wooden elements.</p>
+          <div class="plan-specs">
+            <span class="plan-spec">📐 2000–3000 sq.ft</span>
+            <span class="plan-spec">🏠 Single Floor</span>
+            <span class="plan-spec">💰 From ₹32L</span>
+          </div>
+          <a href="#" class="btn-blue" onclick="navigate('consultation')" style="font-size:0.8rem;padding:10px 20px">Get This Plan →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="cta-banner">
+    <h2>Don't See the Perfect Plan?</h2>
+    <p>We'll design a custom floor plan tailored exactly to your plot, budget, and lifestyle preferences.</p>
+    <div class="hero-btns" style="justify-content:center">
+      <a href="#" class="btn-primary" onclick="navigate('consultation')">Request Custom Plan →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ========== TESTIMONIALS PAGE ========== -->
+<div class="page" id="page-testimonials">
+  <div class="about-hero" style="background:linear-gradient(135deg,var(--off-white) 0%,#e5e8f0 100%)">
+    <div class="section-label" style="color:var(--gold)">Happy Clients</div>
+    <h1 style="color:var(--charcoal)">450+ Happy<br>Homeowners</h1>
+    <p style="color:var(--steel)">Real stories from real families whose dream homes we built.</p>
+  </div>
+  <section>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal"><div class="testimonial-stars">★★★★★</div><p class="testimonial-text">Sab Builders built our 1800 sqft home in Thrissur within 11 months and under budget. The quality of workmanship is outstanding. Their transparency throughout the process was commendable. Highly recommended!</p><div class="testimonial-author"><div class="author-avatar">RS</div><div><div class="author-name">Rajesh Subramaniam</div><div class="author-location">Thrissur, Kerala</div></div></div></div>
+      <div class="testimonial-card reveal"><div class="testimonial-stars">★★★★★</div><p class="testimonial-text">The 3D elevation they created for our home was exactly what we wanted. When the actual building came up, it matched perfectly! The team is professional, punctual, and the finishing quality is excellent.</p><div class="testimonial-author"><div class="author-avatar">PM</div><div><div class="author-name">Priya Menon</div><div class="author-location">Ernakulam, Kochi</div></div></div></div>
+      <div class="testimonial-card reveal"><div class="testimonial-stars">★★★★★</div><p class="testimonial-text">As an NRI, I was worried about managing construction from abroad. Sab Builders's weekly WhatsApp updates and dedicated supervisor made the entire process stress-free. Our home is beautiful!</p><div class="testimonial-author"><div class="author-avatar">AK</div><div><div class="author-name">Anoop Kumar</div><div class="author-location">NRI · Kozhikode Origin</div></div></div></div>
+      <div class="testimonial-card reveal"><div class="testimonial-stars">★★★★★</div><p class="testimonial-text">We were on a tight budget but Sab Builders made our dream home possible without compromising on quality. Their cost optimization team helped us save over ₹3 lakhs from the initial estimate.</p><div class="testimonial-author"><div class="author-avatar">SN</div><div><div class="author-name">Sunitha Nair</div><div class="author-location">Palakkad, Kerala</div></div></div></div>
+      <div class="testimonial-card reveal"><div class="testimonial-stars">★★★★★</div><p class="testimonial-text">From the first meeting to the key handover, every interaction was professional and timely. The structural quality is top-notch and the interior finishing is beyond what I expected for the price.</p><div class="testimonial-author"><div class="author-avatar">MK</div><div><div class="author-name">Mohammed Kunhi</div><div class="author-location">Malappuram, Kerala</div></div></div></div>
+      <div class="testimonial-card reveal"><div class="testimonial-stars">★★★★★</div><p class="testimonial-text">The sanction drawing process was handled so smoothly. I didn't have to visit any government office even once. Sab Builders's team managed everything. Building permit in 45 days — impressive!</p><div class="testimonial-author"><div class="author-avatar">JV</div><div><div class="author-name">Jijo Varghese</div><div class="author-location">Kottayam, Kerala</div></div></div></div>
+    </div>
+  </section>
+</div>
+
+<!-- ========== BLOG PAGE ========== -->
+<div class="page" id="page-blog">
+  <div class="blog-hero">
+    <div class="section-label">Knowledge Hub</div>
+    <h1>Construction Tips &<br><span style="color:var(--blue)">Expert Insights</span></h1>
+    <p style="color:var(--steel)">Stay informed about home construction, design trends, and building regulations in Kerala.</p>
+  </div>
+  <section>
+    <div class="blog-grid">
+      <div class="blog-card reveal">
+        <div class="blog-img"><img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&q=80" alt="Blog"></div>
+        <div class="blog-body">
+          <div class="blog-meta"><span class="blog-category">Construction Tips</span><span class="blog-date">Apr 20, 2025</span></div>
+          <h3>How to Build a Quality Home Under ₹30 Lakhs in Kerala in 2025</h3>
+          <p>Complete guide to budget home construction in Kerala — materials, cost breakdown, and expert tips to save without compromising quality.</p>
+          <a class="blog-link" href="#">Read Full Article →</a>
+        </div>
+      </div>
+      <div class="blog-card reveal">
+        <div class="blog-img"><img src="https://images.unsplash.com/photo-1618221118493-9cfa1a1c00da?w=600&q=80" alt="Blog"></div>
+        <div class="blog-body">
+          <div class="blog-meta"><span class="blog-category">Design Trends</span><span class="blog-date">Apr 12, 2025</span></div>
+          <h3>Top 10 Modern Home Elevation Trends in Kerala for 2025</h3>
+          <p>From minimalist facades to tropical contemporary — discover the elevation styles that are dominating Kerala's home construction landscape.</p>
+          <a class="blog-link" href="#">Read Full Article →</a>
+        </div>
+      </div>
+      <div class="blog-card reveal">
+        <div class="blog-img"><img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=600&q=80" alt="Blog"></div>
+        <div class="blog-body">
+          <div class="blog-meta"><span class="blog-category">Regulations</span><span class="blog-date">Mar 28, 2025</span></div>
+          <h3>Kerala Building Permit Process Explained — Step by Step Guide</h3>
+          <p>Everything you need to know about getting building approval in Kerala — documents needed, timeline, fees, and common mistakes to avoid.</p>
+          <a class="blog-link" href="#">Read Full Article →</a>
+        </div>
+      </div>
+      <div class="blog-card reveal">
+        <div class="blog-img"><img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=600&q=80" alt="Blog"></div>
+        <div class="blog-body">
+          <div class="blog-meta"><span class="blog-category">Cost Guide</span><span class="blog-date">Mar 15, 2025</span></div>
+          <h3>Construction Cost Per Square Foot in Kerala — 2025 Complete Breakdown</h3>
+          <p>Detailed cost analysis for home construction in Kerala — standard, premium, and luxury finishing packages with material cost breakdown.</p>
+          <a class="blog-link" href="#">Read Full Article →</a>
+        </div>
+      </div>
+      <div class="blog-card reveal">
+        <div class="blog-img"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Blog"></div>
+        <div class="blog-body">
+          <div class="blog-meta"><span class="blog-category">Design</span><span class="blog-date">Feb 28, 2025</span></div>
+          <h3>Vastu Shastra for Kerala Homes — Essential Guidelines for 2025</h3>
+          <p>Practical vastu tips for Kerala home design — orientation, room placement, and architectural elements that bring positive energy.</p>
+          <a class="blog-link" href="#">Read Full Article →</a>
+        </div>
+      </div>
+      <div class="blog-card reveal">
+        <div class="blog-img"><img src="https://images.unsplash.com/photo-1572120360610-d971b9d7767c?w=600&q=80" alt="Blog"></div>
+        <div class="blog-body">
+          <div class="blog-meta"><span class="blog-category">NRI Guide</span><span class="blog-date">Feb 10, 2025</span></div>
+          <h3>NRI Home Construction in Kerala — A Complete Guide for 2025</h3>
+          <p>Step-by-step guide for NRIs building homes in Kerala — legal requirements, choosing the right contractor, and remote project management tips.</p>
+          <a class="blog-link" href="#">Read Full Article →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ========== CONTACT PAGE ========== -->
+<div class="page" id="page-contact">
+  <div class="contact-hero">
+    <div class="section-label" style="color:rgba(255,255,255,0.7)">Get in Touch</div>
+    <h1>Let's Build Your<br>Dream Home Together</h1>
+    <p style="color:rgba(255,255,255,0.7)">Visit us at our Kochi office or reach out online. We respond within 2 hours.</p>
+  </div>
+  <section>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-item reveal">
+          <div class="contact-icon"><svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg></div>
+          <div>
+            <h3>Office Address</h3>
+            <p>Opposite North Railway Station,<br>Ernakulam, Kochi, Kerala — 682018</p>
+          </div>
+        </div>
+        <div class="contact-item reveal">
+          <div class="contact-icon"><svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 014.4 12a19.79 19.79 0 01-3.07-8.67A2 2 0 013.34 1h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L7.91 8.96a16 16 0 006.13 6.13l1.32-1.32a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg></div>
+          <div>
+            <h3>Phone</h3>
+            <p>+91 484 200 0000<br>+91 9876 543 210</p>
+          </div>
+        </div>
+        <div class="contact-item reveal">
+          <div class="contact-icon"><svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          <div>
+            <h3>Email</h3>
+            <p>info@keralaconstruction.in<br>projects@keralaconstruction.in</p>
+          </div>
+        </div>
+        <div class="contact-item reveal">
+          <div class="contact-icon"><svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg></div>
+          <div>
+            <h3>Working Hours</h3>
+            <p>Monday – Saturday: 9:00 AM – 6:00 PM<br>Sunday: 10:00 AM – 2:00 PM (Pre-booked only)</p>
+          </div>
+        </div>
+        <a href="https://wa.me/919876543210" target="_blank" class="btn-primary" style="display:inline-flex;gap:10px;align-items:center">
+          <svg width="18" height="18" fill="white" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp Us Now
+        </a>
+      </div>
+      <div class="contact-form reveal">
+        <h2>Send Us a Message</h2>
+        <div class="light-form-group"><label>Full Name</label><input type="text" placeholder="Your full name"></div>
+        <div class="light-form-group"><label>Phone Number</label><input type="tel" placeholder="+91 XXXXX XXXXX"></div>
+        <div class="light-form-group"><label>Email Address</label><input type="email" placeholder="your@email.com"></div>
+        <div class="light-form-group"><label>Service Interested In</label>
+          <select>
+            <option>Select a service</option>
+            <option>Full Home Construction</option>
+            <option>Architectural Drawing</option>
+            <option>3D Elevation Design</option>
+            <option>Sanction Drawing</option>
+            <option>Consulting</option>
+            <option>Renovation</option>
+          </select>
+        </div>
+        <div class="light-form-group"><label>Message</label><textarea rows="4" placeholder="Tell us about your project..."></textarea></div>
+        <button class="btn-primary" onclick="submitForm()" style="width:100%;justify-content:center">Send Message →</button>
+      </div>
+    </div>
+    <div class="map-embed">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3929.010764854047!2d76.29054!3d10.00282!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b080d514abec6bf%3A0xbd582caa5f6a2a3!2sErnakulam%20North%20Railway%20Station!5e0!3m2!1sen!2sin!4v1714362000000!5m2!1sen!2sin" allowfullscreen loading="lazy"></iframe>
+    </div>
+  </section>
+</div>
+
+<!-- ========== CONSULTATION PAGE ========== -->
+<div class="page" id="page-consultation">
+  <div class="consult-hero">
+    <div class="section-label" style="color:rgba(255,255,255,0.8)">Free Consultation</div>
+    <h1>Book Your Free<br>Expert Consultation</h1>
+    <p style="color:rgba(255,255,255,0.8)">Talk to our architects and engineers at zero cost. Get professional advice tailored to your budget and requirements.</p>
+  </div>
+  <section style="background:var(--off-white)">
+    <div class="consult-form-wrapper">
+      <div class="consult-form">
+        <h2>Tell Us About Your Project</h2>
+        <p>Fill in the details below and our team will call you within 2 hours.</p>
+        <div class="consult-grid">
+          <div class="light-form-group"><label>Full Name *</label><input type="text" placeholder="Your full name"></div>
+          <div class="light-form-group"><label>Phone Number *</label><input type="tel" placeholder="+91 XXXXX XXXXX"></div>
+          <div class="light-form-group"><label>Email Address</label><input type="email" placeholder="your@email.com"></div>
+          <div class="light-form-group"><label>Location / District</label><input type="text" placeholder="e.g. Thrissur, Palakkad..."></div>
+          <div class="light-form-group"><label>Plot Size (Cents)</label><input type="number" placeholder="e.g. 8 cents"></div>
+          <div class="light-form-group"><label>Budget Range</label>
+            <select>
+              <option>Select budget range</option>
+              <option>Below ₹15 Lakhs</option>
+              <option>₹15 – 25 Lakhs</option>
+              <option>₹25 – 40 Lakhs</option>
+              <option>₹40 – 60 Lakhs</option>
+              <option>Above ₹60 Lakhs</option>
+            </select>
+          </div>
+        </div>
+        <div class="light-form-group" style="margin-top:4px"><label>Type of Home Required</label>
+          <select>
+            <option>Select type</option>
+            <option>Budget 2BHK</option>
+            <option>Budget 3BHK</option>
+            <option>Modern Villa</option>
+            <option>Kerala Traditional</option>
+            <option>Duplex</option>
+            <option>Renovation</option>
+          </select>
+        </div>
+        <div class="light-form-group"><label>Additional Requirements</label><textarea rows="4" placeholder="Tell us your dream home vision, any special requirements, vastu preferences..."></textarea></div>
+        <button class="btn-primary" onclick="submitConsult()" style="width:100%;justify-content:center;padding:18px;font-size:1rem">
+          📞 Book My Free Consultation →
+        </button>
+        <p style="text-align:center;color:var(--steel-light);font-size:0.78rem;margin-top:12px">
+          🔒 Your information is 100% private. We will never share your details with anyone.
+        </p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- FOOTER -->
+<footer id="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="footer-logo">Sab Builders</span>
+      <span class="footer-logo-sub">Est. 2010 · Kochi, Kerala</span>
+      <p class="footer-desc">Kerala's No.1 Budget Home Builder. Delivering affordable, elegant, and trusted construction solutions across Kerala for 14 years.</p>
+      <div class="footer-social">
+        <a class="social-btn" href="#" title="Facebook">f</a>
+        <a class="social-btn" href="#" title="Instagram">in</a>
+        <a class="social-btn" href="#" title="YouTube">▶</a>
+        <a class="social-btn" href="#" title="WhatsApp">W</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <div class="footer-links">
+        <a onclick="navigate('services')">Architectural Drawing</a>
+        <a onclick="navigate('services')">Sanction Drawing</a>
+        <a onclick="navigate('services')">3D Elevation Design</a>
+        <a onclick="navigate('services')">Construction</a>
+        <a onclick="navigate('services')">Consulting</a>
+        <a onclick="navigate('services')">Interior Coordination</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <div class="footer-links">
+        <a onclick="navigate('about')">About Us</a>
+        <a onclick="navigate('projects')">Our Projects</a>
+        <a onclick="navigate('plans')">Floor Plans</a>
+        <a onclick="navigate('testimonials')">Testimonials</a>
+        <a onclick="navigate('blog')">Blog</a>
+        <a onclick="navigate('contact')">Contact</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Contact Us</h4>
+      <div class="footer-contact-items">
+        <div class="footer-contact-item">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <span>Opp. North Railway Station, Ernakulam, Kochi, Kerala 682018</span>
+        </div>
+        <div class="footer-contact-item">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 014.4 12a19.79 19.79 0 01-3.07-8.67A2 2 0 013.34 1h3a2 2 0 012 1.72c.128.96.338 1.898.608 2.81m-1.42 2.12l1.87 1.87"/></svg>
+          <span>+91 484 200 0000</span>
+        </div>
+        <div class="footer-contact-item">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <span>info@keralaconstruction.in</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Sab Builders. All rights reserved.</span>
+    <span>Opposite North Railway Station, Ernakulam, Kochi, Kerala 682018</span>
+    <span>Privacy Policy · Terms of Service</span>
+  </div>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<a class="whatsapp-float" href="https://wa.me/919876543210" target="_blank" title="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- LEAD POPUP -->
+<div class="lead-popup" id="leadPopup">
+  <button class="lead-popup-close" onclick="document.getElementById('leadPopup').classList.remove('show')">✕</button>
+  <h3>Get Free Expert Advice</h3>
+  <p>Our architect will call you within 2 hours — completely free!</p>
+  <input type="tel" placeholder="Enter your phone number" id="popupPhone">
+  <button class="btn-primary" onclick="submitPopup()">Call Me Back →</button>
+</div>
+
+<!-- NOTIFICATION -->
+<div class="notification" id="notification"></div>
+
+<script>
+// ── PAGE NAVIGATION ──
+function navigate(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  // Update nav active states
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('nav-active'));
+  const activeLink = document.getElementById('nav-' + page);
+  if (activeLink) activeLink.classList.add('nav-active');
+
+  // Trigger reveals for newly visible page
+  setTimeout(() => initReveal(), 100);
+
+  // Show footer on all pages
+  document.getElementById('site-footer').style.display = 'block';
+  return false;
+}
+
+// ── NAVBAR SCROLL ──
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+  // Scroll progress
+  const prog = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+  document.getElementById('scroll-progress').style.width = prog + '%';
+});
+
+// ── MOBILE MENU ──
+function toggleMobile() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+// ── SCROLL REVEAL ──
+function initReveal() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => {
+          e.target.classList.add('visible');
+        }, i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.why-card, .service-card, .testimonial-card, .process-step, .reveal').forEach(el => {
+    if (!el.classList.contains('visible')) observer.observe(el);
+  });
+
+  // Stats counters
+  const statObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.stat-counter').forEach(animateCounter);
+        statObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.stats-section').forEach(s => statObserver.observe(s));
+
+  // Hero counters
+  document.querySelectorAll('.counter').forEach(animateCounter);
+}
+
+function animateCounter(el) {
+  const target = parseInt(el.dataset.target);
+  const duration = 2000;
+  const step = target / (duration / 16);
+  let current = 0;
+  const interval = setInterval(() => {
+    current = Math.min(current + step, target);
+    el.textContent = Math.floor(current);
+    if (current >= target) clearInterval(interval);
+  }, 16);
+}
+
+// ── BEFORE / AFTER SLIDER ──
+function initBASlider() {
+  const slider = document.getElementById('baSlider');
+  const after = document.getElementById('baAfter');
+  const divider = document.getElementById('baDivider');
+  const handle = document.getElementById('baHandle');
+  let isDragging = false;
+
+  function setPosition(x) {
+    const rect = slider.getBoundingClientRect();
+    const pct = Math.min(Math.max((x - rect.left) / rect.width * 100, 2), 98);
+    after.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+    divider.style.left = pct + '%';
+    handle.style.left = pct + '%';
+  }
+
+  handle.addEventListener('mousedown', e => { isDragging = true; e.preventDefault(); });
+  handle.addEventListener('touchstart', e => { isDragging = true; });
+  document.addEventListener('mousemove', e => { if (isDragging) setPosition(e.clientX); });
+  document.addEventListener('touchmove', e => { if (isDragging) setPosition(e.touches[0].clientX); });
+  document.addEventListener('mouseup', () => isDragging = false);
+  document.addEventListener('touchend', () => isDragging = false);
+}
+
+// ── COST ESTIMATOR ──
+function calculateEstimate() {
+  const area = parseFloat(document.getElementById('builtArea').value) || 0;
+  const finish = parseFloat(document.getElementById('finish').value) || 899;
+  const floors = parseFloat(document.getElementById('floors').value) || 1;
+
+  if (area < 300) {
+    showNotification('Please enter a valid built-up area (minimum 300 sq.ft)');
+    return;
+  }
+
+  const baseAmount = area * finish;
+  const min = Math.round(baseAmount / 100000) * 100000;
+  const max = Math.round(baseAmount * 1.15 / 100000) * 100000;
+
+  const formatLakhs = (n) => (n / 100000).toFixed(1) + ' Lakhs';
+  document.getElementById('estimateValue').textContent = '₹' + formatLakhs(min) + ' – ₹' + formatLakhs(max);
+  document.getElementById('estimateResult').classList.add('show');
+}
+
+// ── PROJECT FILTER ──
+function filterProjects(btn, cat) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.project-item').forEach(item => {
+    const cats = item.dataset.cat || '';
+    item.style.display = (cat === 'all' || cats.includes(cat)) ? 'block' : 'none';
+  });
+}
+
+// ── FORM SUBMISSION ──
+function submitForm() {
+  showNotification('✅ Message sent! We\'ll respond within 2 hours.');
+}
+function submitConsult() {
+  showNotification('🎉 Consultation booked! Our team will call you within 2 hours.');
+}
+function submitPopup() {
+  document.getElementById('leadPopup').classList.remove('show');
+  showNotification('📞 We\'ll call you back shortly!');
+}
+
+function showNotification(msg) {
+  const n = document.getElementById('notification');
+  n.textContent = msg;
+  n.classList.add('show');
+  setTimeout(() => n.classList.remove('show'), 4000);
+}
+
+// ── LEAD POPUP TRIGGER ──
+let popupShown = false;
+window.addEventListener('scroll', () => {
+  if (!popupShown && window.scrollY > window.innerHeight * 0.7) {
+    popupShown = true;
+    setTimeout(() => {
+      document.getElementById('leadPopup').classList.add('show');
+      setTimeout(() => document.getElementById('leadPopup').classList.remove('show'), 8000);
+    }, 2000);
+  }
+});
+
+// ── INIT ──
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.remove('loading');
+  }, 500);
+  initReveal();
+  initBASlider();
+  animateCounter.called = true;
+});
+</script>
+</body>
+</html>

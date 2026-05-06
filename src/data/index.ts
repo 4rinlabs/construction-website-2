@@ -1,0 +1,640 @@
+// src/data/index.ts
+import type { Project, Service, Testimonial, FloorPlan, BlogPost, TeamMember, Stat, FAQ } from "@/types";
+
+export const siteConfig = {
+  name: "Sab Builders",
+  tagline: "Kerala's No.1 Budget Home Builder",
+  description:
+    "Affordable. Elegant. Trusted Construction Solutions Across Kerala. From blueprints to keys — we build homes that last generations.",
+  address: "Opposite North Railway Station, Ernakulam, Kochi, Kerala 682018",
+  phone: "+91 484 200 0000",
+  mobile: "+91 98765 43210",
+  whatsapp: "919876543210",
+  email: "info@keralaconstruction.in",
+  hours: "Mon–Sat: 9AM–6PM | Sun: 10AM–2PM",
+  social: {
+    facebook: "https://facebook.com/keralaconstruction",
+    instagram: "https://instagram.com/keralaconstruction",
+    youtube: "https://youtube.com/@keralaconstruction",
+    linkedin: "https://linkedin.com/company/keralaconstruction",
+  },
+};
+
+export const stats: Stat[] = [
+  { value: 500, suffix: "+", label: "Homes Built" },
+  { value: 450, suffix: "+", label: "Happy Clients" },
+  { value: 14, suffix: "", label: "Years Experience" },
+  { value: 97, suffix: "%", label: "On-Time Delivery" },
+];
+
+export const services: Service[] = [
+  {
+    id: "architectural-drawing",
+    slug: "architectural-drawing",
+    title: "Architectural Drawing",
+    description:
+      "Professional 2D floor plans and architectural drawings crafted to Kerala standards — vastu-compliant, regulation-adherent, and climate-optimized.",
+    icon: "FileText",
+    image: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=800&q=80",
+    benefits: [
+      "Vastu-compliant layouts",
+      "Kerala regulation adherence",
+      "Unlimited revision rounds",
+      "Detailed section & elevation drawings",
+      "Structural layout integration",
+    ],
+    startingPrice: "₹15,000",
+  },
+  {
+    id: "sanction-drawing",
+    slug: "sanction-drawing",
+    title: "Sanction Drawing",
+    description:
+      "Complete building permit drawings and documentation as per Kerala Municipality / Panchayat. We handle the entire government approval process.",
+    icon: "CheckSquare",
+    image: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80",
+    benefits: [
+      "Municipality & Panchayat approvals",
+      "KUFOS & KSPCB clearances",
+      "Fast-track processing",
+      "Door-to-door document handling",
+      "Expert liaison with officials",
+    ],
+    startingPrice: "₹20,000",
+  },
+  {
+    id: "3d-elevation",
+    slug: "3d-elevation",
+    title: "3D Elevation Design",
+    description:
+      "Stunning photorealistic 3D renders of your home's exterior and interior. Visualize every corner before a single brick is laid.",
+    icon: "Layers",
+    image: "https://images.unsplash.com/photo-1618221118493-9cfa1a1c00da?w=800&q=80",
+    benefits: [
+      "Photorealistic exterior renders",
+      "Interior 3D visualization",
+      "Day & night lighting views",
+      "Material & color variations",
+      "Walkthrough video optional",
+    ],
+    startingPrice: "₹25,000",
+  },
+  {
+    id: "consulting",
+    slug: "consulting",
+    title: "Construction Consulting",
+    description:
+      "Expert consultation on design decisions, material selection, cost optimization, and construction best practices. Maximize every rupee.",
+    icon: "Users",
+    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80",
+    benefits: [
+      "Cost optimization strategy",
+      "Material specification guidance",
+      "Technical problem solving",
+      "Contractor evaluation",
+      "Ongoing support throughout project",
+    ],
+    startingPrice: "₹5,000/visit",
+  },
+  {
+    id: "supervision",
+    slug: "supervision",
+    title: "Site Supervision",
+    description:
+      "Daily on-site supervision by qualified engineers ensuring quality, timeline adherence, and material usage compliance at every stage.",
+    icon: "Eye",
+    image: "https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=800&q=80",
+    benefits: [
+      "Dedicated site engineer",
+      "Daily progress reports",
+      "WhatsApp photo updates",
+      "Quality milestone checks",
+      "Material procurement oversight",
+    ],
+    startingPrice: "₹8,000/month",
+  },
+  {
+    id: "construction",
+    slug: "construction",
+    title: "Full Construction",
+    description:
+      "Complete turnkey home construction from foundation to finishing. Fixed-price contracts, premium materials, 5-year warranty — just move in.",
+    icon: "Building2",
+    image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&q=80",
+    benefits: [
+      "Foundation to interior finishing",
+      "Fixed-price guarantee",
+      "Daily site supervision",
+      "5-year structural warranty",
+      "2-year MEP warranty",
+    ],
+    startingPrice: "₹899/sq.ft",
+  },
+  {
+    id: "renovation",
+    slug: "renovation",
+    title: "Renovation & Remodeling",
+    description:
+      "Breathe new life into your existing home. From minor repairs to complete transformations — we handle all scales of renovation work.",
+    icon: "Hammer",
+    image: "https://images.unsplash.com/photo-1572120360610-d971b9d7767c?w=800&q=80",
+    benefits: [
+      "Structural modifications",
+      "Kitchen & bathroom remodels",
+      "Flooring & tiling upgrades",
+      "Roofing & waterproofing",
+      "Painting & facade refresh",
+    ],
+    startingPrice: "₹350/sq.ft",
+  },
+  {
+    id: "interior-coordination",
+    slug: "interior-coordination",
+    title: "Interior Coordination",
+    description:
+      "Complete interior design — modular kitchen, wardrobes, false ceiling, lighting design, and furniture coordination for a ready-to-live space.",
+    icon: "Layout",
+    image: "https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=800&q=80",
+    benefits: [
+      "Modular kitchen design",
+      "Custom wardrobe solutions",
+      "False ceiling & lighting plan",
+      "Flooring & tile selection",
+      "Complete vendor coordination",
+    ],
+    startingPrice: "₹1,200/sq.ft",
+  },
+];
+
+export const projects: Project[] = [
+  {
+    id: "1",
+    slug: "prestige-villa-thrissur",
+    title: "Prestige Villa",
+    location: "Thrissur, Kerala",
+    category: "villa",
+    area: 2400,
+    cost: "₹42 Lakhs",
+    duration: "11 months",
+    status: "completed",
+    image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=900&q=80",
+    gallery: [
+      "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=900&q=80",
+      "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=900&q=80",
+      "https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=900&q=80",
+    ],
+    description:
+      "A stunning contemporary villa featuring open-plan living, large glazed facades, and a rooftop terrace. Built with premium materials and finished to the highest standards.",
+    materials: ["AAC blocks", "Steel frame", "Vitrified tiles", "UPVC windows", "Solar water heater"],
+    clientReview: {
+      name: "Rajesh Subramaniam",
+      location: "Thrissur",
+      text: "Sab Builders delivered our dream home exactly as promised — on time, on budget, and with impeccable quality.",
+      rating: 5,
+    },
+    year: 2024,
+  },
+  {
+    id: "2",
+    slug: "serene-budget-home-palakkad",
+    title: "Serene Budget Home",
+    location: "Palakkad, Kerala",
+    category: "budget",
+    area: 1200,
+    cost: "₹18 Lakhs",
+    duration: "8 months",
+    status: "completed",
+    image: "https://images.unsplash.com/photo-1572120360610-d971b9d7767c?w=900&q=80",
+    gallery: [
+      "https://images.unsplash.com/photo-1572120360610-d971b9d7767c?w=900&q=80",
+      "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&q=80",
+    ],
+    description:
+      "Proof that budget doesn't mean compromising on beauty. This 3BHK home delivers maximum space efficiency, natural ventilation, and elegant finishes.",
+    materials: ["Solid concrete blocks", "Ceramic tiles", "Aluminium windows", "Asian paints"],
+    clientReview: {
+      name: "Sunitha Nair",
+      location: "Palakkad",
+      text: "We saved over ₹3 lakhs compared to other quotes and still got a better quality home. Highly recommend!",
+      rating: 5,
+    },
+    year: 2024,
+  },
+  {
+    id: "3",
+    slug: "heritage-home-thrissur",
+    title: "Heritage Home",
+    location: "Thrissur, Kerala",
+    category: "traditional",
+    area: 1800,
+    cost: "₹28 Lakhs",
+    duration: "13 months",
+    status: "completed",
+    image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&q=80",
+    gallery: [
+      "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&q=80",
+      "https://images.unsplash.com/photo-1480074568708-e7b720bb3f09?w=900&q=80",
+    ],
+    description:
+      "A beautiful fusion of traditional Kerala Nalukettu architecture with modern amenities. Teak wood elements, sloped Mangalore tile roof, and an inner courtyard.",
+    materials: ["Teak wood", "Mangalore tiles", "Laterite stone", "Traditional lime plaster"],
+    year: 2023,
+  },
+  {
+    id: "4",
+    slug: "skyline-residence-kochi",
+    title: "Skyline Residence",
+    location: "Kochi, Kerala",
+    category: "contemporary",
+    area: 3200,
+    cost: "₹68 Lakhs",
+    duration: "16 months",
+    status: "completed",
+    image: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=900&q=80",
+    gallery: [
+      "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=900&q=80",
+      "https://images.unsplash.com/photo-1605276374104-dee2a0ed3cd6?w=900&q=80",
+    ],
+    description:
+      "A luxury contemporary residence with rooftop pool, home theatre, gym, and landscaped garden. The pinnacle of modern Kerala living.",
+    materials: ["Structural steel", "Glass facades", "Italian marble", "Modular interiors"],
+    clientReview: {
+      name: "Anoop Kumar",
+      location: "NRI — Kochi origin",
+      text: "The weekly WhatsApp updates made managing the project from Dubai completely stress-free. Exceptional team!",
+      rating: 5,
+    },
+    year: 2024,
+  },
+  {
+    id: "5",
+    slug: "green-villa-kozhikode",
+    title: "Green Villa",
+    location: "Kozhikode, Kerala",
+    category: "ongoing",
+    area: 1650,
+    cost: "₹24 Lakhs",
+    duration: "10 months",
+    status: "ongoing",
+    image: "https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=900&q=80",
+    gallery: [
+      "https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=900&q=80",
+    ],
+    description:
+      "An eco-conscious modern home with solar panels, rainwater harvesting, and passive cooling design. Currently at roofing stage.",
+    materials: ["Recycled brick", "Solar panels", "Bamboo elements", "Low-VOC paints"],
+    year: 2025,
+  },
+  {
+    id: "6",
+    slug: "lakeside-villa-alappuzha",
+    title: "Lakeside Villa",
+    location: "Alappuzha, Kerala",
+    category: "villa",
+    area: 2800,
+    cost: "₹52 Lakhs",
+    duration: "14 months",
+    status: "ongoing",
+    image: "https://images.unsplash.com/photo-1605276374104-dee2a0ed3cd6?w=900&q=80",
+    gallery: [
+      "https://images.unsplash.com/photo-1605276374104-dee2a0ed3cd6?w=900&q=80",
+    ],
+    description:
+      "A premium lakeside villa designed to maximize backwater views with floor-to-ceiling windows, infinity pool, and boat jetty.",
+    materials: ["Weather-resistant steel", "Double-glazed glass", "Composite wood", "Stone cladding"],
+    year: 2025,
+  },
+];
+
+export const testimonials: Testimonial[] = [
+  {
+    id: "1",
+    name: "Rajesh Subramaniam",
+    location: "Thrissur, Kerala",
+    project: "2400 sq.ft Contemporary Villa",
+    text: "Sab Builders built our 1800 sqft home in Thrissur within 11 months and under budget. The quality of workmanship is outstanding. Their transparency throughout the process was commendable. Highly recommended!",
+    rating: 5,
+    avatar: "RS",
+    year: 2024,
+  },
+  {
+    id: "2",
+    name: "Priya Menon",
+    location: "Ernakulam, Kochi",
+    project: "3D Elevation + Full Construction",
+    text: "The 3D elevation they created for our home was exactly what we wanted. When the actual building came up, it matched perfectly! The team is professional, punctual, and the finishing quality is excellent.",
+    rating: 5,
+    avatar: "PM",
+    year: 2024,
+  },
+  {
+    id: "3",
+    name: "Anoop Kumar",
+    location: "NRI · Kozhikode Origin",
+    project: "3200 sq.ft Luxury Residence",
+    text: "As an NRI, I was worried about managing construction from Dubai. Sab Builders's weekly WhatsApp updates and dedicated supervisor made the entire process stress-free. Our home is beautiful!",
+    rating: 5,
+    avatar: "AK",
+    year: 2024,
+  },
+  {
+    id: "4",
+    name: "Sunitha Nair",
+    location: "Palakkad, Kerala",
+    project: "1200 sq.ft Budget 3BHK",
+    text: "We were on a tight budget but Sab Builders made our dream home possible without compromising on quality. Their cost optimization team helped us save over ₹3 lakhs from the initial estimate.",
+    rating: 5,
+    avatar: "SN",
+    year: 2024,
+  },
+  {
+    id: "5",
+    name: "Mohammed Kunhi",
+    location: "Malappuram, Kerala",
+    project: "1500 sq.ft Modern Home",
+    text: "From the first meeting to the key handover, every interaction was professional and timely. The structural quality is top-notch and the interior finishing is beyond what I expected for the price.",
+    rating: 5,
+    avatar: "MK",
+    year: 2023,
+  },
+  {
+    id: "6",
+    name: "Jijo Varghese",
+    location: "Kottayam, Kerala",
+    project: "Sanction Drawing + Construction",
+    text: "The sanction drawing process was handled so smoothly. I didn't have to visit any government office even once. Sab Builders's team managed everything. Building permit in 45 days — impressive!",
+    rating: 5,
+    avatar: "JV",
+    year: 2023,
+  },
+];
+
+export const floorPlans: FloorPlan[] = [
+  {
+    id: "1",
+    title: "Compact Modern 2BHK",
+    type: "2bhk",
+    area: "900–1200 sq.ft",
+    bedrooms: 2,
+    bathrooms: 2,
+    floors: 1,
+    image: "https://images.unsplash.com/photo-1560185007-cde436f6a4d0?w=700&q=80",
+    startingPrice: "₹12 Lakhs",
+    features: ["Open-plan living", "Cross ventilation", "Vastu compliant", "Utility space"],
+  },
+  {
+    id: "2",
+    title: "Family 3BHK with Study",
+    type: "3bhk",
+    area: "1400–1800 sq.ft",
+    bedrooms: 3,
+    bathrooms: 3,
+    floors: 2,
+    image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&q=80",
+    startingPrice: "₹22 Lakhs",
+    features: ["Dedicated study room", "Master en-suite", "Spacious kitchen", "Double-height living"],
+  },
+  {
+    id: "3",
+    title: "Ultra Budget 2BHK",
+    type: "budget",
+    area: "650–900 sq.ft",
+    bedrooms: 2,
+    bathrooms: 1,
+    floors: 1,
+    image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=700&q=80",
+    startingPrice: "₹8.5 Lakhs",
+    features: ["Maximum space efficiency", "Standard finish", "Vastu layout", "Quick build"],
+  },
+  {
+    id: "4",
+    title: "Modern Duplex Villa",
+    type: "duplex",
+    area: "2000–2800 sq.ft",
+    bedrooms: 4,
+    bathrooms: 4,
+    floors: 2,
+    image: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=700&q=80",
+    startingPrice: "₹35 Lakhs",
+    features: ["Two-level living", "Private terrace", "Double garage", "Premium finishes"],
+  },
+  {
+    id: "5",
+    title: "Contemporary 4BHK Villa",
+    type: "villa",
+    area: "3000–4000 sq.ft",
+    bedrooms: 4,
+    bathrooms: 5,
+    floors: 2,
+    image: "https://images.unsplash.com/photo-1605276374104-dee2a0ed3cd6?w=700&q=80",
+    startingPrice: "₹55 Lakhs",
+    features: ["Home theatre", "Gym room", "Infinity pool-ready", "Smart home wiring"],
+  },
+  {
+    id: "6",
+    title: "Kerala Nalukettu Style",
+    type: "traditional",
+    area: "2000–3000 sq.ft",
+    bedrooms: 4,
+    bathrooms: 3,
+    floors: 1,
+    image: "https://images.unsplash.com/photo-1480074568708-e7b720bb3f09?w=700&q=80",
+    startingPrice: "₹32 Lakhs",
+    features: ["Inner courtyard", "Sloped Mangalore roof", "Teak wood elements", "Traditional columns"],
+  },
+];
+
+export const blogPosts: BlogPost[] = [
+  {
+    id: "1",
+    slug: "budget-home-kerala-2025-guide",
+    title: "How to Build a Quality Home Under ₹30 Lakhs in Kerala — 2025 Complete Guide",
+    excerpt:
+      "Complete guide to budget home construction in Kerala — materials, cost breakdown, and expert tips to save without compromising quality.",
+    content: "",
+    category: "Construction Tips",
+    image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&q=80",
+    author: "Suresh Kumar",
+    date: "April 20, 2025",
+    readTime: 8,
+    tags: ["budget", "construction", "Kerala", "tips"],
+  },
+  {
+    id: "2",
+    slug: "modern-home-elevation-trends-kerala-2025",
+    title: "Top 10 Modern Home Elevation Trends in Kerala for 2025",
+    excerpt:
+      "From minimalist facades to tropical contemporary — discover the elevation styles dominating Kerala's home construction landscape.",
+    content: "",
+    category: "Design Trends",
+    image: "https://images.unsplash.com/photo-1618221118493-9cfa1a1c00da?w=800&q=80",
+    author: "Divya Krishnan",
+    date: "April 12, 2025",
+    readTime: 6,
+    tags: ["design", "elevation", "trends", "2025"],
+  },
+  {
+    id: "3",
+    slug: "kerala-building-permit-process-guide",
+    title: "Kerala Building Permit Process Explained — Step by Step 2025",
+    excerpt:
+      "Everything you need to know about getting building approval in Kerala — documents, timeline, fees, and common mistakes.",
+    content: "",
+    category: "Regulations",
+    image: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=800&q=80",
+    author: "Arun Menon",
+    date: "March 28, 2025",
+    readTime: 10,
+    tags: ["permit", "sanction", "regulations", "Kerala"],
+  },
+  {
+    id: "4",
+    slug: "construction-cost-per-sqft-kerala-2025",
+    title: "Construction Cost Per Square Foot in Kerala — 2025 Complete Breakdown",
+    excerpt:
+      "Detailed cost analysis for home construction in Kerala — standard, premium, and luxury finishing packages with full material breakdown.",
+    content: "",
+    category: "Cost Guide",
+    image: "https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=800&q=80",
+    author: "Suresh Kumar",
+    date: "March 15, 2025",
+    readTime: 7,
+    tags: ["cost", "pricing", "materials", "budget"],
+  },
+  {
+    id: "5",
+    slug: "vastu-guidelines-kerala-homes-2025",
+    title: "Vastu Shastra for Kerala Homes — Essential Guidelines for 2025",
+    excerpt:
+      "Practical vastu tips for Kerala home design — orientation, room placement, and architectural elements for positive energy.",
+    content: "",
+    category: "Design",
+    image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80",
+    author: "Divya Krishnan",
+    date: "February 28, 2025",
+    readTime: 5,
+    tags: ["vastu", "design", "traditional", "Kerala"],
+  },
+  {
+    id: "6",
+    slug: "nri-home-construction-kerala-guide-2025",
+    title: "NRI Home Construction in Kerala — Complete 2025 Guide",
+    excerpt:
+      "Step-by-step guide for NRIs building homes in Kerala — legal requirements, contractor selection, and remote project management.",
+    content: "",
+    category: "NRI Guide",
+    image: "https://images.unsplash.com/photo-1572120360610-d971b9d7767c?w=800&q=80",
+    author: "Suresh Kumar",
+    date: "February 10, 2025",
+    readTime: 9,
+    tags: ["NRI", "remote", "legal", "guide"],
+  },
+];
+
+export const teamMembers: TeamMember[] = [
+  {
+    id: "1",
+    name: "Suresh Kumar",
+    role: "Founder & CEO",
+    bio: "Visionary leader with 20 years in construction, passionate about making quality homes accessible to all Kerala families.",
+    image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&q=80",
+    experience: "20 years",
+    qualifications: "M.Tech Civil Engineering",
+  },
+  {
+    id: "2",
+    name: "Divya Krishnan",
+    role: "Chief Architect",
+    bio: "Award-winning architect specializing in contemporary Kerala design that blends tradition with modern functionality.",
+    image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=80",
+    experience: "15 years",
+    qualifications: "B.Arch, MURP",
+  },
+  {
+    id: "3",
+    name: "Arun Menon",
+    role: "Structural Engineer",
+    bio: "Expert structural engineer ensuring every home we build is engineered to the highest safety and durability standards.",
+    image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&q=80",
+    experience: "12 years",
+    qualifications: "M.Tech Structures, IIT Madras",
+  },
+  {
+    id: "4",
+    name: "Meera Nair",
+    role: "Interior Coordinator",
+    bio: "Design-obsessed interior specialist creating spaces that are both beautiful and perfectly functional for Kerala living.",
+    image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&q=80",
+    experience: "10 years",
+    qualifications: "B.Des Interior Design, NID",
+  },
+];
+
+export const faqs: FAQ[] = [
+  {
+    question: "What is the minimum budget to build a home in Kerala?",
+    answer:
+      "You can build a decent 2BHK home in Kerala starting from ₹8.5 Lakhs (650–900 sq.ft) with standard finish. For a comfortable 1200 sq.ft 3BHK, expect ₹15–18 Lakhs. Our cost estimator gives you a precise figure based on your plot size and specifications.",
+  },
+  {
+    question: "How long does home construction take in Kerala?",
+    answer:
+      "A standard 2BHK home (1000–1200 sq.ft) typically takes 8–10 months. A 3BHK or larger project takes 10–14 months. The timeline depends on approvals, weather, and finishes. We provide a firm completion date in our contract and have a 97% on-time delivery record.",
+  },
+  {
+    question: "Do you handle building permit approvals in Kerala?",
+    answer:
+      "Yes — we handle the complete sanction drawing and permit approval process, including municipal or panchayat approvals, KUFOS clearance if applicable, and KSPCB clearances. Most approvals are obtained within 30–60 days.",
+  },
+  {
+    question: "Is the construction cost fixed or will it change?",
+    answer:
+      "We offer fixed-price contracts with a detailed itemized quote. The price is locked at the time of contract signing. Material cost variations are absorbed by us — you pay exactly what's quoted. No hidden charges.",
+  },
+  {
+    question: "Do you work with NRI clients building homes remotely?",
+    answer:
+      "Absolutely. We have a dedicated NRI program with weekly site video updates via WhatsApp, monthly progress reports with photos, online payment milestones, and a dedicated project manager as your single point of contact.",
+  },
+  {
+    question: "What warranty do you provide on construction?",
+    answer:
+      "Every home comes with a 5-year structural warranty covering any structural defects. We also provide a 2-year service warranty on all electrical, plumbing, and waterproofing work.",
+  },
+  {
+    question: "Can I get a free consultation before committing?",
+    answer:
+      "Yes! We offer a completely free 30-minute consultation with our architects and engineers. We'll review your plot, discuss your requirements, and give you honest advice — no obligation to proceed.",
+  },
+  {
+    question: "Do you build in all districts of Kerala?",
+    answer:
+      "Yes, we operate across all 14 districts of Kerala. Our main office is in Ernakulam/Kochi, with site teams in Thrissur, Palakkad, Kozhikode, Malappuram, Kottayam, and Thiruvananthapuram.",
+  },
+];
+
+export const navItems = [
+  { label: "Home", href: "/" },
+  {
+    label: "Services",
+    href: "/services",
+    children: services.map((s) => ({
+      label: s.title,
+      href: `/services#${s.slug}`,
+      description: s.description.slice(0, 60) + "...",
+    })),
+  },
+  { label: "Projects", href: "/projects" },
+  { label: "Floor Plans", href: "/floor-plans" },
+  { label: "Cost Estimator", href: "/cost-estimator" },
+  {
+    label: "Company",
+    href: "/about",
+    children: [
+      { label: "About Us", href: "/about", description: "Our story, mission, and team" },
+      { label: "Testimonials", href: "/testimonials", description: "450+ happy client reviews" },
+      { label: "Blog", href: "/blog", description: "Construction tips & guides" },
+    ],
+  },
+  { label: "Contact", href: "/contact" },
+];
